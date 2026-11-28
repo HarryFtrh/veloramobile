@@ -315,13 +315,13 @@ class PharmacyPosHeader extends StatelessWidget {
                             ],
                           ),
                         ),
-                        const PopupMenuItem(
+                        PopupMenuItem(
                           value: 'printer',
                           child: Row(
                             children: [
                               Icon(Icons.print_outlined, size: 18, color: context.palette.textSecondary),
-                              SizedBox(width: 10),
-                              Expanded(
+                              const SizedBox(width: 10),
+                              const Expanded(
                                 child: Text('Pengaturan Printer', overflow: TextOverflow.ellipsis),
                               ),
                             ],

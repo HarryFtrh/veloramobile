@@ -614,9 +614,10 @@ class AuthPublicSettings {
 
   RegistrationTypeSchema schemaFor(String businessType) {
     final key = businessType.trim().toLowerCase();
+    final fallback = AuthPublicSettings.defaults();
     return registrationSchema[key] ??
-        defaults().registrationSchema[key] ??
-        defaults().registrationSchema['cafe']!;
+        fallback.registrationSchema[key] ??
+        fallback.registrationSchema['cafe']!;
   }
 
   factory AuthPublicSettings.fromJson(Map<String, dynamic> json) {

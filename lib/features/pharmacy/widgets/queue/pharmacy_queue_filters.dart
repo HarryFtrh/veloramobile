@@ -111,13 +111,13 @@ class PharmacyQueueFilters extends StatelessWidget {
           // Status Pills
           Row(
             children: [
-              _buildStatusTab('all', 'Semua ($totalCount)'),
+              _buildStatusTab(context, 'all', 'Semua ($totalCount)'),
               const SizedBox(width: 6),
-              _buildStatusTab('ready', 'Siap Bayar'),
+              _buildStatusTab(context, 'ready', 'Siap Bayar'),
               const SizedBox(width: 6),
-              _buildStatusTab('pending', 'Menunggu Resep'),
+              _buildStatusTab(context, 'pending', 'Menunggu Resep'),
               const SizedBox(width: 6),
-              _buildStatusTab('done', 'Selesai'),
+              _buildStatusTab(context, 'done', 'Selesai'),
             ],
           ),
         ],
@@ -125,7 +125,7 @@ class PharmacyQueueFilters extends StatelessWidget {
     );
   }
 
-  Widget _buildStatusTab(String key, String label) {
+  Widget _buildStatusTab(BuildContext context, String key, String label) {
     final isSel = selectedStatus == key;
     return InkWell(
       onTap: () => onSelectStatus(key),

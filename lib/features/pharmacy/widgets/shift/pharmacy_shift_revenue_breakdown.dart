@@ -48,19 +48,19 @@ class PharmacyShiftRevenueBreakdown extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 12),
-          _buildMethodRow('Tunai (Cash)', cashRevenue, Icons.money_rounded, const Color(0xFF059669)),
+          _buildMethodRow(context, 'Tunai (Cash)', cashRevenue, Icons.money_rounded, const Color(0xFF059669)),
           Divider(height: 16, color: context.palette.surfaceMuted),
-          _buildMethodRow('QRIS (Statis / Dinamis)', qrisRevenue, Icons.qr_code_2_rounded, const Color(0xFF0284C7)),
+          _buildMethodRow(context, 'QRIS (Statis / Dinamis)', qrisRevenue, Icons.qr_code_2_rounded, const Color(0xFF0284C7)),
           Divider(height: 16, color: context.palette.surfaceMuted),
-          _buildMethodRow('Kartu Debit / EDC', debitRevenue, Icons.credit_card_rounded, const Color(0xFF7C3AED)),
+          _buildMethodRow(context, 'Kartu Debit / EDC', debitRevenue, Icons.credit_card_rounded, const Color(0xFF7C3AED)),
           Divider(height: 16, color: context.palette.surfaceMuted),
-          _buildMethodRow('BPJS / Asuransi Rekanan', insuranceRevenue, Icons.verified_user_rounded, const Color(0xFF0D9488)),
+          _buildMethodRow(context, 'BPJS / Asuransi Rekanan', insuranceRevenue, Icons.verified_user_rounded, const Color(0xFF0D9488)),
         ],
       ),
     );
   }
 
-  Widget _buildMethodRow(String name, num amount, IconData icon, Color color) {
+  Widget _buildMethodRow(BuildContext context, String name, num amount, IconData icon, Color color) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [

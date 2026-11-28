@@ -485,7 +485,7 @@ class _PharmacyPatientDialogState extends State<PharmacyPatientDialog> {
                         ),
                       ),
                       const SizedBox(width: 8),
-                      const Expanded(
+                      Expanded(
                         child: Text(
                           'Persetujuan UU PDP No. 27/2022: Pasien menyetujui penyimpanan data medis untuk pelayanan kefarmasian.',
                           style: TextStyle(fontSize: 10.5, color: context.palette.textSecondary),
