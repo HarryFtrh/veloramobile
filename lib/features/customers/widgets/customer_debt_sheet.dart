@@ -121,7 +121,7 @@ class _CustomerDebtSheetState extends State<CustomerDebtSheet> {
                       ? const SizedBox(
                           width: 20,
                           height: 20,
-                          child: CircularProgressIndicator(strokeWidth: 2),
+                          child: VeloraOrbitLoader.inline(size: 18),
                         )
                       : const Text('Lunasi'),
                 ),

@@ -69,7 +69,9 @@ class PharmacyDrugCard extends StatelessWidget {
           decoration: BoxDecoration(
             color: isOutOfStock
                 ? context.palette.canvas
-                : (quantity > 0 ? const Color(0xFFF9FDFB) : Colors.white),
+                : (quantity > 0
+                    ? Color.lerp(context.palette.surface, primaryEmerald, 0.08)
+                    : context.palette.surface),
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
               color: isOutOfStock

@@ -66,7 +66,9 @@ class PharmacyDrugRow extends StatelessWidget {
           decoration: BoxDecoration(
             color: isOutOfStock
                 ? context.palette.canvas
-                : (quantity > 0 ? const Color(0xFFF9FDFB) : Colors.white),
+                : (quantity > 0
+                    ? Color.lerp(context.palette.surface, primaryEmerald, 0.08)
+                    : context.palette.surface),
             borderRadius: BorderRadius.circular(14),
             border: Border.all(
               color: isOutOfStock
@@ -250,7 +252,7 @@ class PharmacyDrugRow extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: const Color(0xFF059669).withValues(alpha: 0.14),
                       borderRadius: BorderRadius.circular(8),
-                      border: Border.all(color: const Color(0xFFBBF7D0)),
+                      border: Border.all(color: const Color(0xFF059669).withValues(alpha: 0.32)),
                     ),
                     child: const Icon(Icons.add, size: 16, color: primaryEmerald),
                   ),

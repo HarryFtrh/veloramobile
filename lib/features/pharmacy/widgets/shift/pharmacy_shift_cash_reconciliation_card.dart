@@ -89,7 +89,7 @@ class PharmacyShiftCashReconciliationCard extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: discrepancy == 0
                         ? const Color(0xFF059669).withValues(alpha: 0.14)
-                        : (discrepancy < 0 ? const Color(0xFFFFDAD6) : const Color(0xFF0284C7).withValues(alpha: 0.14)),
+                        : (discrepancy < 0 ? const Color(0xFFDC2626).withValues(alpha: 0.14) : const Color(0xFF0284C7).withValues(alpha: 0.14)),
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Column(

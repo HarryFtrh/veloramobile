@@ -425,18 +425,18 @@ class _AppShellState extends State<AppShell> {
               width: 34,
               height: 34,
               decoration: BoxDecoration(
-                color: const Color(0xFF85F8C4).withValues(alpha: 0.6),
+                color: emeraldPrimary.withValues(alpha: 0.16),
                 shape: BoxShape.circle,
-                border: Border.all(color: emeraldPrimary.withValues(alpha: 0.3)),
+                border: Border.all(color: emeraldPrimary.withValues(alpha: 0.35)),
               ),
               alignment: Alignment.center,
               child: Text(
                 initials.isNotEmpty ? initials : 'SR',
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: 'JetBrains Mono',
                   fontSize: 12,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF002114),
+                  color: emeraldPrimary,
                 ),
               ),
             ),

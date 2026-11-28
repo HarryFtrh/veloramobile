@@ -190,10 +190,7 @@ class SplitBillCashPane extends StatelessWidget {
                 ? const SizedBox(
                     width: 18,
                     height: 18,
-                    child: CircularProgressIndicator(
-                      color: Colors.white,
-                      strokeWidth: 2,
-                    ),
+                    child: VeloraOrbitLoader.inline(size: 18, color: Colors.white),
                   )
                 : const Icon(Icons.print_rounded, size: 20),
             label: FittedBox(

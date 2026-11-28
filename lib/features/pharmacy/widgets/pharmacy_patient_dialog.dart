@@ -201,7 +201,7 @@ class _PharmacyPatientDialogState extends State<PharmacyPatientDialog> {
                 ),
                 Text(
                   'Konteks klinis resep dan penagihan kasir farmasi',
-                  style: TextStyle(fontSize: 11, color: Color(0xFF6D7A72)),
+                  style: TextStyle(fontSize: 11, color: context.palette.textSecondary),
                 ),
               ],
             ),
@@ -245,7 +245,7 @@ class _PharmacyPatientDialogState extends State<PharmacyPatientDialog> {
                       ),
                       decoration: InputDecoration(
                         labelText: 'No. Antrean',
-                        labelStyle: const TextStyle(color: Color(0xFF6D7A72), fontSize: 11.5),
+                        labelStyle: TextStyle(color: context.palette.textSecondary, fontSize: 11.5),
                         prefixIcon: const Icon(Icons.tag_rounded, size: 16, color: emeraldPrimary),
                         filled: true,
                         fillColor: surfaceCanvas,
@@ -279,7 +279,7 @@ class _PharmacyPatientDialogState extends State<PharmacyPatientDialog> {
                       ),
                       decoration: InputDecoration(
                         labelText: 'No. Rekam Medis (RM)',
-                        labelStyle: const TextStyle(color: Color(0xFF6D7A72), fontSize: 11.5),
+                        labelStyle: TextStyle(color: context.palette.textSecondary, fontSize: 11.5),
                         prefixIcon: const Icon(Icons.badge_outlined, size: 16, color: Color(0xFF0D9488)),
                         filled: true,
                         fillColor: surfaceCanvas,
@@ -308,17 +308,17 @@ class _PharmacyPatientDialogState extends State<PharmacyPatientDialog> {
                 style: TextStyle(fontSize: 13, color: context.palette.textPrimary),
                 decoration: InputDecoration(
                   labelText: 'Nama Lengkap Pasien (Cari Scout)',
-                  labelStyle: const TextStyle(color: Color(0xFF6D7A72), fontSize: 11.5),
+                  labelStyle: TextStyle(color: context.palette.textSecondary, fontSize: 11.5),
                   hintText: 'Ketik nama atau No. RM untuk cari cepat...',
                   hintStyle: const TextStyle(color: Color(0xFFBCCAC0), fontSize: 12),
-                  prefixIcon: const Icon(Icons.person_search_outlined, size: 18, color: Color(0xFF6D7A72)),
+                  prefixIcon: Icon(Icons.person_search_outlined, size: 18, color: context.palette.textSecondary),
                   suffixIcon: _isSearchingPatients
                       ? const Padding(
                           padding: EdgeInsets.all(12),
                           child: SizedBox(
                             width: 14,
                             height: 14,
-                            child: CircularProgressIndicator(strokeWidth: 2, color: emeraldPrimary),
+                            child: VeloraOrbitLoader.inline(size: 14, color: emeraldPrimary),
                           ),
                         )
                       : null,
@@ -368,17 +368,17 @@ class _PharmacyPatientDialogState extends State<PharmacyPatientDialog> {
                 style: TextStyle(fontSize: 13, color: context.palette.textPrimary),
                 decoration: InputDecoration(
                   labelText: 'Dokter Pemeriksa & SIP',
-                  labelStyle: const TextStyle(color: Color(0xFF6D7A72), fontSize: 11.5),
+                  labelStyle: TextStyle(color: context.palette.textSecondary, fontSize: 11.5),
                   hintText: 'Contoh: dr. Nama Dokter (SIP: No. SIP)',
                   hintStyle: const TextStyle(color: Color(0xFFBCCAC0), fontSize: 12),
-                  prefixIcon: const Icon(Icons.medical_services_outlined, size: 18, color: Color(0xFF6D7A72)),
+                  prefixIcon: Icon(Icons.medical_services_outlined, size: 18, color: context.palette.textSecondary),
                   suffixIcon: _isSearchingDoctors
                       ? const Padding(
                           padding: EdgeInsets.all(12),
                           child: SizedBox(
                             width: 14,
                             height: 14,
-                            child: CircularProgressIndicator(strokeWidth: 2, color: emeraldPrimary),
+                            child: VeloraOrbitLoader.inline(size: 14, color: emeraldPrimary),
                           ),
                         )
                       : null,
@@ -423,11 +423,11 @@ class _PharmacyPatientDialogState extends State<PharmacyPatientDialog> {
                   fillColor: const Color(0xFFFFDAD6).withValues(alpha: 0.3),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10),
-                    borderSide: const BorderSide(color: Color(0xFFFFDAD6)),
+                    borderSide: BorderSide(color: const Color(0xFFDC2626).withValues(alpha: 0.14)),
                   ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10),
-                    borderSide: const BorderSide(color: Color(0xFFFFDAD6)),
+                    borderSide: BorderSide(color: const Color(0xFFDC2626).withValues(alpha: 0.14)),
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10),
@@ -445,7 +445,7 @@ class _PharmacyPatientDialogState extends State<PharmacyPatientDialog> {
                 decoration: InputDecoration(
                   counterText: '',
                   labelText: 'NIK Pasien (SatuSehat Kemenkes RI)',
-                  labelStyle: const TextStyle(color: Color(0xFF6D7A72), fontSize: 11.5),
+                  labelStyle: TextStyle(color: context.palette.textSecondary, fontSize: 11.5),
                   hintText: '16 digit NIK untuk integrasi SatuSehat',
                   hintStyle: const TextStyle(color: Color(0xFFBCCAC0), fontSize: 12),
                   prefixIcon: const Icon(Icons.verified_user_outlined, size: 18, color: Color(0xFF006C4C)),
@@ -488,7 +488,7 @@ class _PharmacyPatientDialogState extends State<PharmacyPatientDialog> {
                       const Expanded(
                         child: Text(
                           'Persetujuan UU PDP No. 27/2022: Pasien menyetujui penyimpanan data medis untuk pelayanan kefarmasian.',
-                          style: TextStyle(fontSize: 10.5, color: Color(0xFF6D7A72)),
+                          style: TextStyle(fontSize: 10.5, color: context.palette.textSecondary),
                         ),
                       ),
                     ],
@@ -503,7 +503,7 @@ class _PharmacyPatientDialogState extends State<PharmacyPatientDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Batal', style: TextStyle(color: Color(0xFF6D7A72))),
+          child: Text('Batal', style: TextStyle(color: context.palette.textSecondary)),
         ),
         ElevatedButton(
           style: ElevatedButton.styleFrom(

@@ -1,5 +1,6 @@
 import '../../../core/utils/currency_formatter.dart';
 import 'package:material_ui/material_ui.dart';
+import '../../../core/widgets/offline_cached_image.dart';
 import '../../../core/design/tokens.dart';
 import '../models/customer_models.dart';
 
@@ -28,12 +29,11 @@ class CustomerProductHeroHeader extends StatelessWidget {
             children: [
               AspectRatio(
                 aspectRatio: 16 / 10,
-                child: Image.network(
-                  product.imageUrl,
+                child: OfflineCachedImage(
+                  imageUrl: product.imageUrl,
                   fit: BoxFit.cover,
                   cacheWidth: 600,
-                  gaplessPlayback: true,
-                  errorBuilder: (_, _, _) => Container(
+                  fallback: Container(
                     color: p.surfaceMuted,
                     child: Icon(
                       Icons.coffee,

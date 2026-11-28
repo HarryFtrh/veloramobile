@@ -133,7 +133,7 @@ class CompoundingIngredientsTable extends StatelessWidget {
               alignment: Alignment.center,
               child: Column(
                 children: [
-                  Icon(Icons.medication_liquid_outlined, size: 36, color: Colors.grey.shade400),
+                  Icon(Icons.medication_liquid_outlined, size: 36, color: context.palette.textTertiary),
                   const SizedBox(height: 8),
                   Text(
                     'Belum ada bahan obat racikan.',

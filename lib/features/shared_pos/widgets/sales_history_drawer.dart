@@ -137,7 +137,7 @@ class _SalesHistoryDrawerState extends State<SalesHistoryDrawer> {
       isDestructive: true,
       icon: Icons.warning_amber_rounded,
     );
-    if (confirm != true) return;
+    if (confirm != true || !mounted) return;
     if (sale.isVoided || _voidingInvoices.contains(sale.invoiceNumber)) return;
     _voidingInvoices.add(sale.invoiceNumber);
     setState(() {

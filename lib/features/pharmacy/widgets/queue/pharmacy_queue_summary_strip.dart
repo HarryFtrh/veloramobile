@@ -69,7 +69,7 @@ class PharmacyQueueSummaryStrip extends StatelessWidget {
                         waitingCount > 0
                             ? 'Estimasi selesai poli: ~${waitingCount * 5} menit'
                             : 'Semua antrean saat ini telah tertangani',
-                        style: const TextStyle(fontSize: 11, color: Color(0xFF6D7A72)),
+                        style: TextStyle(fontSize: 11, color: context.palette.textSecondary),
                       ),
                     ],
                   ),

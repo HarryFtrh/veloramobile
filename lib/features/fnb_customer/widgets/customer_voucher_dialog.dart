@@ -292,10 +292,7 @@ class _CustomerVoucherPromoDialogState
               ? const SizedBox(
                   width: 16,
                   height: 16,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2,
-                    color: Colors.white,
-                  ),
+                  child: VeloraOrbitLoader.inline(size: 16, color: Colors.white),
                 )
               : const Text('Terapkan'),
         ),

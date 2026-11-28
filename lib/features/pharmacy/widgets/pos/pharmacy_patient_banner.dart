@@ -125,7 +125,7 @@ class PharmacyPatientBanner extends StatelessWidget {
                               '${patientAllergies.isNotEmpty ? " • Alergi: $patientAllergies" : ""}',
                       style: TextStyle(
                         fontSize: 11,
-                        color: patientAllergies.isNotEmpty ? const Color(0xFFBA1A1A) : const Color(0xFF6D7A72),
+                        color: patientAllergies.isNotEmpty ? const Color(0xFFBA1A1A) : context.palette.textSecondary,
                         fontWeight: patientAllergies.isNotEmpty ? FontWeight.w600 : FontWeight.normal,
                       ),
                       maxLines: 1,
@@ -170,9 +170,9 @@ class PharmacyPatientBanner extends StatelessWidget {
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
                   decoration: BoxDecoration(
-                    color: isWalkIn ? context.palette.canvas : const Color(0xFFFFF1F2),
+                    color: isWalkIn ? context.palette.canvas : const Color(0xFFE11D48).withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(6),
-                    border: Border.all(color: isWalkIn ? borderColor : const Color(0xFFFECACA)),
+                    border: Border.all(color: isWalkIn ? borderColor : const Color(0xFFDC2626).withValues(alpha: 0.30)),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
@@ -208,7 +208,7 @@ class PharmacyPatientBanner extends StatelessWidget {
               color: isPrescriptionValidated ? const Color(0xFF059669).withValues(alpha: 0.14) : const Color(0xFF0284C7).withValues(alpha: 0.14),
               borderRadius: BorderRadius.circular(8),
               border: Border.all(
-                color: isPrescriptionValidated ? const Color(0xFFBBF7D0) : const Color(0xFFBFDBFE),
+                color: isPrescriptionValidated ? const Color(0xFF059669).withValues(alpha: 0.32) : const Color(0xFF2563EB).withValues(alpha: 0.32),
               ),
             ),
             child: Row(

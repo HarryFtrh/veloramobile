@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../../../core/design/tokens.dart';
 
 class SalesAttendanceCard extends StatelessWidget {
   final bool isClockedIn;
@@ -172,10 +173,7 @@ class SalesAttendanceCard extends StatelessWidget {
                   ? const SizedBox(
                       width: 17,
                       height: 17,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        color: Colors.white,
-                      ),
+                      child: VeloraOrbitLoader.inline(size: 17, color: Colors.white),
                     )
                   : Icon(
                       isClockedIn

@@ -306,10 +306,7 @@ class SplitBillPaymentPane extends StatelessWidget {
                 children: [
                   if (generatingQris) ...[
                     const SizedBox(height: 30),
-                    CircularProgressIndicator(
-                      color: primaryColor,
-                      strokeWidth: 3,
-                    ),
+                    VeloraOrbitLoader.inline(size: 28, color: primaryColor),
                     const SizedBox(height: 20),
                     Text(
                       'Menghubungkan ke gateway QRIS backend...',
@@ -386,10 +383,7 @@ class SplitBillPaymentPane extends StatelessWidget {
                                 SizedBox(
                                   width: 16,
                                   height: 16,
-                                  child: CircularProgressIndicator(
-                                    color: Colors.white,
-                                    strokeWidth: 2,
-                                  ),
+                                  child: VeloraOrbitLoader.inline(size: 16, color: Colors.white),
                                 ),
                                 SizedBox(width: 10),
                                 Text('Memverifikasi Status ke Gateway...'),

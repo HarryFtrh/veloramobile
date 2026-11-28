@@ -261,7 +261,7 @@ class _ExpenseFormState extends State<_ExpenseForm> {
       isDestructive: true,
       icon: Icons.delete_outline_rounded,
     );
-    if (ok == true) {
+    if (ok == true && mounted) {
       await _run(() => FinanceService.instance.deleteExpense(widget.expense!.id));
     }
   }
@@ -333,7 +333,7 @@ class _ExpenseFormState extends State<_ExpenseForm> {
                     ? const SizedBox(
                         width: 20,
                         height: 20,
-                        child: CircularProgressIndicator(strokeWidth: 2),
+                        child: VeloraOrbitLoader.inline(size: 18),
                       )
                     : const Text('Simpan'),
               ),

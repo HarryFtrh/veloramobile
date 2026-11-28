@@ -108,7 +108,7 @@ class PharmacyQueueCard extends StatelessWidget {
           // Row 2: Doctor & Poli & RM
           Text(
             '${item.medicalRecordNumber} • ${item.doctorName} • ${item.department}',
-            style: const TextStyle(fontSize: 11, color: Color(0xFF6D7A72)),
+            style: TextStyle(fontSize: 11, color: context.palette.textSecondary),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
@@ -134,9 +134,9 @@ class PharmacyQueueCard extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFFFECEB),
+                    color: const Color(0xFFDC2626).withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(4),
-                    border: Border.all(color: const Color(0xFFFFCDD2), width: 0.8),
+                    border: Border.all(color: const Color(0xFFDC2626).withValues(alpha: 0.30), width: 0.8),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
@@ -163,7 +163,7 @@ class PharmacyQueueCard extends StatelessWidget {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('Estimasi Tagihan:', style: TextStyle(fontSize: 9.5, color: Color(0xFF6D7A72))),
+                  Text('Estimasi Tagihan:', style: TextStyle(fontSize: 9.5, color: context.palette.textSecondary)),
                   Text(
                     CurrencyFormatter.format(item.estimatedTotal),
                     style: TextStyle(

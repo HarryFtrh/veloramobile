@@ -209,7 +209,7 @@ class _PrinterSettingsModalState extends State<PrinterSettingsModal> {
               ),
             ],
           ),
-          backgroundColor: success ? const Color(0xFF10B981) : Colors.red.shade700,
+          backgroundColor: success ? context.palette.success : context.palette.danger,
           behavior: SnackBarBehavior.floating,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         ),
@@ -686,7 +686,7 @@ class _PrinterSettingsModalState extends State<PrinterSettingsModal> {
                         ? SizedBox(
                             width: 16,
                             height: 16,
-                            child: CircularProgressIndicator(color: brandColor, strokeWidth: 2),
+                            child: VeloraOrbitLoader.inline(size: 16, color: brandColor),
                           )
                         : const Icon(Icons.receipt_long_rounded, size: 20),
                     label: Text(
@@ -764,7 +764,7 @@ class _PrinterSettingsModalState extends State<PrinterSettingsModal> {
                     foregroundColor: brandColor,
                   ),
                   icon: _isLoadingBt
-                      ? SizedBox(width: 12, height: 12, child: CircularProgressIndicator(strokeWidth: 2, color: brandColor))
+                      ? VeloraOrbitLoader.inline(size: 14, color: brandColor)
                       : const Icon(Icons.refresh_rounded, size: 16),
                   label: Text(
                     _isLoadingBt ? 'Memuat...' : 'Cari Paired',
@@ -944,7 +944,7 @@ class _PrinterSettingsModalState extends State<PrinterSettingsModal> {
                     foregroundColor: brandColor,
                   ),
                   icon: _isScanningPrinters
-                      ? SizedBox(width: 12, height: 12, child: CircularProgressIndicator(strokeWidth: 2, color: brandColor))
+                      ? VeloraOrbitLoader.inline(size: 14, color: brandColor)
                       : const Icon(Icons.radar_rounded, size: 16),
                   label: Text(
                     _isScanningPrinters ? 'Memindai...' : 'Pindai WiFi',

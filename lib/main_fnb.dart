@@ -59,6 +59,9 @@ void main() async {
 class VeloraFnbApp extends StatelessWidget {
   const VeloraFnbApp({super.key});
 
+  static final ThemeData _lightTheme = AppTheme.build(AppFlavor.fnb, Brightness.light);
+  static final ThemeData _darkTheme = AppTheme.build(AppFlavor.fnb, Brightness.dark);
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -79,8 +82,8 @@ class VeloraFnbApp extends StatelessWidget {
         textDirection: TextDirection.ltr,
         child: child ?? const SizedBox.shrink(),
       ),
-      theme: AppTheme.build(AppFlavor.fnb, Brightness.light),
-      darkTheme: AppTheme.build(AppFlavor.fnb, Brightness.dark),
+      theme: _lightTheme,
+      darkTheme: _darkTheme,
       themeMode: ThemeMode.system,
       home: BlocBuilder<AuthCubit, AuthState>(
         builder: (context, state) {

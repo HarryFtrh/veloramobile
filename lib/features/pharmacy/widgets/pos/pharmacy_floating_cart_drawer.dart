@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../../../../core/design/tokens.dart';
 import '../../../../core/utils/currency_formatter.dart';
 
 /// Mobile Floating Cart Drawer (Sticky above Bottom Nav / Screen Bottom)
@@ -31,7 +32,7 @@ class PharmacyFloatingCartDrawer extends StatelessWidget {
       decoration: BoxDecoration(
         color: darkSurface,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFF6D7A72).withValues(alpha: 0.3)),
+        border: Border.all(color: context.palette.line),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.25),

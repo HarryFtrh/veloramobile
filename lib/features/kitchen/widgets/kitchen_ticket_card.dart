@@ -150,8 +150,8 @@ class _KitchenTicketCardState extends State<KitchenTicketCard> {
 
     final (typeLabel, typeColor, typeBg, typeIcon) = switch (order.isTakeaway) {
       true => ('Takeaway', const Color(0xFFD97706), const Color(0xFFD97706).withValues(alpha: 0.14), Icons.takeout_dining_rounded),
-      false when order.isOnline => ('Online', const Color(0xFF2563EB), const Color(0xFFDBEAFE), Icons.delivery_dining_rounded),
-      _ => ('Dine In', const Color(0xFF059669), const Color(0xFFD1FAE5), Icons.restaurant_rounded),
+      false when order.isOnline => ('Online', const Color(0xFF2563EB), const Color(0xFF2563EB).withValues(alpha: 0.14), Icons.delivery_dining_rounded),
+      _ => ('Dine In', const Color(0xFF059669), const Color(0xFF059669).withValues(alpha: 0.14), Icons.restaurant_rounded),
     };
 
     final allDone = items.isNotEmpty && items.every((i) => i.done);
@@ -259,7 +259,7 @@ class _KitchenTicketCardState extends State<KitchenTicketCard> {
               decoration: BoxDecoration(
                 color: const Color(0xFFD97706).withValues(alpha: 0.14),
                 borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: const Color(0xFFFDE68A)),
+                border: Border.all(color: const Color(0xFFD97706).withValues(alpha: 0.35)),
               ),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,

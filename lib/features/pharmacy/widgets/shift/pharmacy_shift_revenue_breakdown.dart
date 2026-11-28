@@ -80,11 +80,11 @@ class PharmacyShiftRevenueBreakdown extends StatelessWidget {
         ),
         Text(
           CurrencyFormatter.format(amount),
-          style: const TextStyle(
+          style: TextStyle(
             fontFamily: 'JetBrains Mono',
             fontWeight: FontWeight.bold,
             fontSize: 13,
-            color: Color(0xFF0F172A),
+            color: context.palette.textPrimary,
           ),
         ),
       ],

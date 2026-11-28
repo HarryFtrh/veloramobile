@@ -199,7 +199,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
       tables: _tables,
       selectedTable: _selectedTable,
     );
-    if (chosen != null) {
+    if (chosen != null && mounted) {
       setState(() => _selectedTable = chosen);
     }
   }

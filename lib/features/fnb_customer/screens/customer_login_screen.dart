@@ -330,7 +330,7 @@ class _CustomerLoginScreenState extends State<CustomerLoginScreen> {
                 shape: const StadiumBorder(),
               ),
               child: isSubmitting
-                  ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
+                  ? const VeloraOrbitLoader.inline(size: 16, color: Colors.white)
                   : const Text('Daftar', style: TextStyle(fontWeight: FontWeight.bold)),
             ),
           ],
@@ -616,7 +616,7 @@ class _CustomerLoginScreenState extends State<CustomerLoginScreen> {
                                 ? const SizedBox(
                                     width: 22,
                                     height: 22,
-                                    child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2.5),
+                                    child: VeloraOrbitLoader.inline(size: 20, color: Colors.white),
                                   )
                                 : const Row(
                                     mainAxisAlignment: MainAxisAlignment.center,

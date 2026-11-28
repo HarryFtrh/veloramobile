@@ -270,7 +270,7 @@ class PharmacyPosHeader extends StatelessWidget {
                           value: 'sync',
                           child: Row(
                             children: [
-                              Icon(Icons.sync_rounded, size: 18, color: isLoadingCatalog ? Colors.grey : emeraldPrimary),
+                              Icon(Icons.sync_rounded, size: 18, color: isLoadingCatalog ? context.palette.textTertiary : emeraldPrimary),
                               const SizedBox(width: 10),
                               const Expanded(
                                 child: Text('Sinkronkan Katalog', overflow: TextOverflow.ellipsis),
@@ -319,7 +319,7 @@ class PharmacyPosHeader extends StatelessWidget {
                           value: 'printer',
                           child: Row(
                             children: [
-                              Icon(Icons.print_outlined, size: 18, color: Color(0xFF6D7A72)),
+                              Icon(Icons.print_outlined, size: 18, color: context.palette.textSecondary),
                               SizedBox(width: 10),
                               Expanded(
                                 child: Text('Pengaturan Printer', overflow: TextOverflow.ellipsis),

@@ -119,10 +119,7 @@ class CustomerCartBottomBar extends StatelessWidget {
                   ? const SizedBox(
                       width: 22,
                       height: 22,
-                      child: CircularProgressIndicator(
-                        color: Colors.white,
-                        strokeWidth: 2.5,
-                      ),
+                      child: VeloraOrbitLoader.inline(size: 20, color: Colors.white),
                     )
                   : const Row(
                       mainAxisAlignment: MainAxisAlignment.center,

@@ -141,7 +141,7 @@ class PharmacyQueueFilters extends StatelessWidget {
           style: TextStyle(
             fontSize: 11,
             fontWeight: isSel ? FontWeight.w800 : FontWeight.w600,
-            color: isSel ? emeraldPrimary : const Color(0xFF64748B),
+            color: isSel ? emeraldPrimary : context.palette.textSecondary,
           ),
         ),
       ),

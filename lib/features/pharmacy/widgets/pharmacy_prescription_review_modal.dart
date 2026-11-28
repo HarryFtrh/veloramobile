@@ -39,9 +39,9 @@ class PharmacyPrescriptionReviewModal extends StatefulWidget {
           maxWidth: 620,
         ),
         child: Container(
-          decoration: const BoxDecoration(
-            color: Color(0xFFFAF8FF),
-            borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+          decoration: BoxDecoration(
+            color: ctx.palette.canvas,
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
           ),
           child: PharmacyPrescriptionReviewModal(
             onApprove: onApprove,
@@ -531,7 +531,7 @@ class _PharmacyPrescriptionReviewModalState extends State<PharmacyPrescriptionRe
                   style: ElevatedButton.styleFrom(
                     backgroundColor: emeraldPrimary,
                     foregroundColor: Colors.white,
-                    disabledBackgroundColor: Colors.grey.shade300,
+                    disabledBackgroundColor: context.palette.surfaceMuted,
                     padding: const EdgeInsets.symmetric(vertical: 12),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                     elevation: 0,

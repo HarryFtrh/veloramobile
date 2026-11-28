@@ -51,7 +51,7 @@ class OfflineSyncBadge extends StatelessWidget {
                                       ? '✅ Berhasil menyinkronkan $synced transaksi! (Tersisa: $rem)'
                                       : (rem > 0 ? '⚠️ Server belum dapat dijangkau. Transaksi aman tersimpan lokal.' : 'Semua data telah sinkron.'),
                                 ),
-                                backgroundColor: synced > 0 ? Colors.green.shade700 : Colors.amber.shade900,
+                                backgroundColor: synced > 0 ? p.success : p.warning,
                                 duration: const Duration(seconds: 3),
                               ),
                             );
@@ -59,28 +59,24 @@ class OfflineSyncBadge extends StatelessWidget {
                     child: Container(
                       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                       decoration: BoxDecoration(
-                        color: Colors.amber.withValues(alpha: 0.16),
+                        color: p.warning.withValues(alpha: 0.16),
                         borderRadius: BorderRadius.circular(20),
-                        border: Border.all(color: Colors.amber.withValues(alpha: 0.5)),
+                        border: Border.all(color: p.warning.withValues(alpha: 0.45)),
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           if (isSyncing)
-                            SizedBox(
-                              width: 10,
-                              height: 10,
-                              child: CircularProgressIndicator(strokeWidth: 2, color: Colors.amber.shade900),
-                            )
+                            VeloraOrbitLoader.inline(size: 12, color: p.warning)
                           else
-                            Icon(Icons.cloud_upload_rounded, size: 13, color: Colors.amber.shade900),
+                            Icon(Icons.cloud_upload_rounded, size: 13, color: p.warning),
                           const SizedBox(width: 5),
                           Text(
                             isSyncing ? 'SINKRON...' : '$count OFFLINE',
                             style: TextStyle(
                               fontSize: 10,
                               fontWeight: FontWeight.w800,
-                              color: Colors.amber.shade900,
+                              color: p.warning,
                               letterSpacing: 0.2,
                             ),
                           ),

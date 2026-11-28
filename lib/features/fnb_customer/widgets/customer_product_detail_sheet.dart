@@ -238,7 +238,7 @@ class _CustomerProductDetailSheetState
                       const Center(
                         child: Padding(
                           padding: EdgeInsets.all(12),
-                          child: CircularProgressIndicator(),
+                          child: VeloraOrbitLoader.inline(size: 22),
                         ),
                       )
                     else if (_apiModifierGroups.isNotEmpty)

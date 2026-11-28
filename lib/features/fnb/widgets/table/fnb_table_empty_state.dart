@@ -82,7 +82,7 @@ class FnbTableEmptyState extends StatelessWidget {
                     ? const SizedBox(
                         width: 16,
                         height: 16,
-                        child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                        child: VeloraOrbitLoader.inline(size: 16, color: Colors.white),
                       )
                     : const Icon(Icons.auto_awesome_rounded, size: 18),
                 label: Text(isSeeding ? 'Membuat Denah Meja...' : 'Buat 12 Meja Kafe Otomatis'),

@@ -208,7 +208,7 @@ class PharmacyCashPaymentForm extends StatelessWidget {
             color: shortAmount > 0 ? const Color(0xFFDC2626).withValues(alpha: 0.14) : const Color(0xFF059669).withValues(alpha: 0.14),
             borderRadius: BorderRadius.circular(10),
             border: Border.all(
-              color: shortAmount > 0 ? const Color(0xFFFECACA) : const Color(0xFFBBF7D0),
+              color: shortAmount > 0 ? const Color(0xFFDC2626).withValues(alpha: 0.30) : const Color(0xFF059669).withValues(alpha: 0.32),
             ),
           ),
           child: Row(
@@ -345,7 +345,7 @@ class PharmacySplitPaymentForm extends StatelessWidget {
             decoration: BoxDecoration(
               color: const Color(0xFF059669).withValues(alpha: 0.14),
               borderRadius: BorderRadius.circular(8),
-              border: Border.all(color: const Color(0xFFBBF7D0)),
+              border: Border.all(color: const Color(0xFF059669).withValues(alpha: 0.32)),
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -497,7 +497,7 @@ class PharmacyQrisPaymentForm extends StatelessWidget {
             decoration: BoxDecoration(
               color: const Color(0xFF059669).withValues(alpha: 0.14),
               borderRadius: BorderRadius.circular(8),
-              border: Border.all(color: const Color(0xFFBBF7D0)),
+              border: Border.all(color: const Color(0xFF059669).withValues(alpha: 0.32)),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,

@@ -65,7 +65,7 @@ class PharmacyStockOpnameKpiStrip extends StatelessWidget {
                   : (totalDiffValue < 0 ? const Color(0xFFBA1A1A) : const Color(0xFF0284C7)),
               bg: totalDiffValue == 0
                   ? const Color(0xFF059669).withValues(alpha: 0.14)
-                  : (totalDiffValue < 0 ? const Color(0xFFFFDAD6) : const Color(0xFF0284C7).withValues(alpha: 0.14)),
+                  : (totalDiffValue < 0 ? const Color(0xFFDC2626).withValues(alpha: 0.14) : const Color(0xFF0284C7).withValues(alpha: 0.14)),
             ),
           ),
         ],

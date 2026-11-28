@@ -1,6 +1,7 @@
 import '../../../core/utils/currency_formatter.dart';
 import '../../../core/design/tokens.dart';
 import 'package:material_ui/material_ui.dart';
+import '../../../core/widgets/offline_cached_image.dart';
 import '../models/customer_models.dart';
 
 class CustomerCartItemCard extends StatelessWidget {
@@ -35,21 +36,21 @@ class CustomerCartItemCard extends StatelessWidget {
             borderRadius: BorderRadius.circular(12),
             child: Stack(
               children: [
-                Image.network(
-                  item.product.imageUrl,
+                SizedBox(
                   width: 72,
                   height: 72,
-                  fit: BoxFit.cover,
-                  cacheWidth: 160,
-                  cacheHeight: 160,
-                  gaplessPlayback: true,
-                  errorBuilder: (_, _, _) => Container(
-                    width: 72,
-                    height: 72,
-                    color: p.surfaceMuted,
-                    child: Icon(
-                      Icons.coffee,
-                      color: primaryColor,
+                  child: OfflineCachedImage(
+                    imageUrl: item.product.imageUrl,
+                    fit: BoxFit.cover,
+                    cacheWidth: 160,
+                    fallback: Container(
+                      width: 72,
+                      height: 72,
+                      color: p.surfaceMuted,
+                      child: Icon(
+                        Icons.coffee,
+                        color: primaryColor,
+                      ),
                     ),
                   ),
                 ),

@@ -26,9 +26,9 @@ class PharmacyShiftReportModal extends StatefulWidget {
           maxWidth: 580,
         ),
         child: Container(
-          decoration: const BoxDecoration(
-            color: Color(0xFFFAF8FF),
-            borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+          decoration: BoxDecoration(
+            color: ctx.palette.canvas,
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
           ),
           child: PharmacyShiftReportModal(onShiftClosed: onShiftClosed),
         ),
@@ -167,7 +167,7 @@ class _PharmacyShiftReportModalState extends State<PharmacyShiftReportModal> {
         // Scrollable Body
         Expanded(
           child: _isLoading
-              ? const Center(child: CircularProgressIndicator(color: emeraldPrimary))
+              ? const Center(child: VeloraOrbitLoader.inline(size: 28, color: emeraldPrimary))
               : ListView(
                   padding: const EdgeInsets.all(16),
                   children: [
@@ -338,7 +338,7 @@ class _PharmacyShiftReportModalState extends State<PharmacyShiftReportModal> {
                             totalRevenue > 0 ? '${((_insuranceRevenue / totalRevenue) * 100).toStringAsFixed(1)}% dari total' : '0% dari total',
                             _insuranceRevenue,
                             Icons.health_and_safety_outlined,
-                            const Color(0xFF6D7A72),
+                            context.palette.textSecondary,
                           ),
                         ],
                       ),
@@ -425,7 +425,7 @@ class _PharmacyShiftReportModalState extends State<PharmacyShiftReportModal> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(title, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
-                Text(subtitle, style: const TextStyle(fontSize: 10, color: Color(0xFF6D7A72))),
+                Text(subtitle, style: TextStyle(fontSize: 10, color: context.palette.textSecondary)),
               ],
             ),
           ),

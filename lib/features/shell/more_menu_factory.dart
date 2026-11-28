@@ -16,14 +16,14 @@ class MoreMenuFactory {
       case BusinessVertical.fnb:
         return [
           // 1. Operasional Tambahan
-          const MoreEntry(
+          MoreEntry(
             category: 'Operasional Kasir',
             icon: Icons.coffee_rounded,
-            iconColor: Color(0xFF059669),
-            iconBg: Color(0xFFD1FAE5),
+            iconColor: const Color(0xFF059669),
+            iconBg: const Color(0xFF059669).withValues(alpha: 0.14),
             badge: 'Self-Order',
-            badgeColor: Color(0xFFD1FAE5),
-            badgeTextColor: Color(0xFF047857),
+            badgeColor: const Color(0xFF059669).withValues(alpha: 0.14),
+            badgeTextColor: const Color(0xFF059669),
             title: 'Mode Pelanggan (Customer Self-Order)',
             subtitle: 'Layar eksplorasi menu meja & live tracking pesanan tamu',
             builder: _buildCustomerHome,
@@ -31,53 +31,53 @@ class MoreMenuFactory {
           MoreEntry(
             category: 'Operasional Kasir',
             icon: Icons.payments_outlined,
-            iconColor: Color(0xFFD97706),
+            iconColor: const Color(0xFFD97706),
             iconBg: const Color(0xFFD97706).withValues(alpha: 0.14),
             badge: 'Petty Cash',
             badgeColor: const Color(0xFFD97706).withValues(alpha: 0.14),
-            badgeTextColor: Color(0xFFB45309),
+            badgeTextColor: const Color(0xFFD97706),
             title: 'Pengeluaran Kasir (Petty Cash)',
             subtitle: 'Pencatatan kas kecil operasional harian (es, galon, dsb)',
             builder: _buildExpenses,
           ),
 
           // 2. Perangkat Keras & Hardware
-          const MoreEntry(
+          MoreEntry(
             category: 'Perangkat Keras',
             icon: Icons.print_rounded,
-            iconColor: Color(0xFF4338CA),
-            iconBg: Color(0xFFE0E7FF),
+            iconColor: const Color(0xFF6366F1),
+            iconBg: const Color(0xFF6366F1).withValues(alpha: 0.14),
             badge: 'Bluetooth / LAN',
-            badgeColor: Color(0xFFE0E7FF),
-            badgeTextColor: Color(0xFF3730A3),
+            badgeColor: const Color(0xFF6366F1).withValues(alpha: 0.14),
+            badgeTextColor: const Color(0xFF6366F1),
             title: 'Printer Struk & Hardware Kasir',
             subtitle: 'Konfigurasi Bluetooth, LAN port 9100, kertas & laci kas',
             builder: _buildPrinter,
           ),
 
           // 3. Bisnis & Lisensi
-          const MoreEntry(
+          MoreEntry(
             category: 'Bisnis & Lisensi',
             icon: Icons.workspace_premium_rounded,
-            iconColor: Color(0xFF7C3AED),
-            iconBg: Color(0xFFEDE9FE),
+            iconColor: const Color(0xFF8B5CF6),
+            iconBg: const Color(0xFF8B5CF6).withValues(alpha: 0.14),
             badge: 'Velora Pro',
-            badgeColor: Color(0xFFEDE9FE),
-            badgeTextColor: Color(0xFF6D28D9),
+            badgeColor: const Color(0xFF8B5CF6).withValues(alpha: 0.14),
+            badgeTextColor: const Color(0xFF8B5CF6),
             title: 'Paket & Langganan Toko',
             subtitle: 'Status paket Velora Pro, kuota outlet, & masa aktif',
             builder: _buildSubscription,
           ),
 
           // 4. Pengaturan & Akun
-          const MoreEntry(
+          MoreEntry(
             category: 'Pengaturan & Akun',
             icon: Icons.settings_outlined,
-            iconColor: Color(0xFF334155),
-            iconBg: Color(0xFFF1F5F9),
+            iconColor: const Color(0xFF0EA5E9),
+            iconBg: const Color(0xFF0EA5E9).withValues(alpha: 0.14),
             badge: 'Keamanan',
-            badgeColor: Color(0xFFF1F5F9),
-            badgeTextColor: Color(0xFF475569),
+            badgeColor: const Color(0xFF0EA5E9).withValues(alpha: 0.14),
+            badgeTextColor: const Color(0xFF0EA5E9),
             title: 'Pengaturan Akun & Keamanan',
             subtitle: 'Profil pengguna, PIN 4 digit kasir, & sesi login',
             builder: _buildSettings,
@@ -88,14 +88,14 @@ class MoreMenuFactory {
       default:
         return [
           // 1. Operasional Tambahan Toko
-          const MoreEntry(
+          MoreEntry(
             category: 'Operasional Kasir',
             icon: Icons.assignment_return_outlined,
-            iconColor: Color(0xFFE11D48),
-            iconBg: Color(0xFFFFE4E6),
+            iconColor: const Color(0xFFE11D48),
+            iconBg: const Color(0xFFE11D48).withValues(alpha: 0.14),
             badge: 'Retur Faktur',
-            badgeColor: Color(0xFFFFE4E6),
-            badgeTextColor: Color(0xFFBE123C),
+            badgeColor: const Color(0xFFE11D48).withValues(alpha: 0.14),
+            badgeTextColor: const Color(0xFFE11D48),
             title: 'Retur Penjualan & Faktur',
             subtitle: 'Retur barang invoice transaksi atau ke supplier',
             builder: _buildReturn,
@@ -103,53 +103,53 @@ class MoreMenuFactory {
           MoreEntry(
             category: 'Operasional Kasir',
             icon: Icons.payments_outlined,
-            iconColor: Color(0xFFD97706),
+            iconColor: const Color(0xFFD97706),
             iconBg: const Color(0xFFD97706).withValues(alpha: 0.14),
             badge: 'Petty Cash',
             badgeColor: const Color(0xFFD97706).withValues(alpha: 0.14),
-            badgeTextColor: Color(0xFFB45309),
+            badgeTextColor: const Color(0xFFD97706),
             title: 'Pengeluaran Kasir (Petty Cash)',
             subtitle: 'Pencatatan kas operasional toko harian',
             builder: _buildExpenses,
           ),
 
           // 2. Perangkat Keras
-          const MoreEntry(
+          MoreEntry(
             category: 'Perangkat Keras',
             icon: Icons.print_rounded,
-            iconColor: Color(0xFF4338CA),
-            iconBg: Color(0xFFE0E7FF),
+            iconColor: const Color(0xFF6366F1),
+            iconBg: const Color(0xFF6366F1).withValues(alpha: 0.14),
             badge: 'Bluetooth / LAN',
-            badgeColor: Color(0xFFE0E7FF),
-            badgeTextColor: Color(0xFF3730A3),
+            badgeColor: const Color(0xFF6366F1).withValues(alpha: 0.14),
+            badgeTextColor: const Color(0xFF6366F1),
             title: 'Printer Struk & Hardware Kasir',
             subtitle: 'Konfigurasi Bluetooth, LAN port 9100, & laci kas',
             builder: _buildPrinter,
           ),
 
           // 3. Bisnis & Lisensi
-          const MoreEntry(
+          MoreEntry(
             category: 'Bisnis & Lisensi',
             icon: Icons.workspace_premium_rounded,
-            iconColor: Color(0xFF7C3AED),
-            iconBg: Color(0xFFEDE9FE),
+            iconColor: const Color(0xFF8B5CF6),
+            iconBg: const Color(0xFF8B5CF6).withValues(alpha: 0.14),
             badge: 'Velora Pro',
-            badgeColor: Color(0xFFEDE9FE),
-            badgeTextColor: Color(0xFF6D28D9),
+            badgeColor: const Color(0xFF8B5CF6).withValues(alpha: 0.14),
+            badgeTextColor: const Color(0xFF8B5CF6),
             title: 'Paket & Langganan Toko',
             subtitle: 'Status paket Velora Pro, kuota outlet, & masa aktif',
             builder: _buildSubscription,
           ),
 
           // 4. Pengaturan & Akun
-          const MoreEntry(
+          MoreEntry(
             category: 'Pengaturan & Akun',
             icon: Icons.settings_outlined,
-            iconColor: Color(0xFF334155),
-            iconBg: Color(0xFFF1F5F9),
+            iconColor: const Color(0xFF0EA5E9),
+            iconBg: const Color(0xFF0EA5E9).withValues(alpha: 0.14),
             badge: 'Keamanan',
-            badgeColor: Color(0xFFF1F5F9),
-            badgeTextColor: Color(0xFF475569),
+            badgeColor: const Color(0xFF0EA5E9).withValues(alpha: 0.14),
+            badgeTextColor: const Color(0xFF0EA5E9),
             title: 'Pengaturan Akun & Keamanan',
             subtitle: 'Profil pengguna, PIN 4 digit kasir, & sesi login',
             builder: _buildSettings,
@@ -158,10 +158,10 @@ class MoreMenuFactory {
     }
   }
 
-  static Widget _buildCustomerHome(BuildContext _) => const CustomerHomeScreen();
-  static Widget _buildReturn(BuildContext _) => const ReturnScreen();
-  static Widget _buildExpenses(BuildContext _) => const ExpensesScreen();
-  static Widget _buildPrinter(BuildContext _) => const PrinterSettingsScreen();
-  static Widget _buildSubscription(BuildContext _) => const SubscriptionScreen();
-  static Widget _buildSettings(BuildContext _) => const SettingsScreen();
+  static Widget _buildCustomerHome(BuildContext context) => const CustomerHomeScreen();
+  static Widget _buildExpenses(BuildContext context) => const ExpensesScreen();
+  static Widget _buildReturn(BuildContext context) => const ReturnScreen();
+  static Widget _buildPrinter(BuildContext context) => const PrinterSettingsScreen();
+  static Widget _buildSubscription(BuildContext context) => const SubscriptionScreen();
+  static Widget _buildSettings(BuildContext context) => const SettingsScreen();
 }

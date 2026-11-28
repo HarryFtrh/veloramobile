@@ -303,116 +303,25 @@ class _TablesScreenState extends State<TablesScreen> {
                                       children: [
                                         // Editorial Floating Header (Mobile or Poppable)
                                         if (!isWide || canPop) ...[
-                                          Row(
-                                            children: [
-                                              if (canPop) ...[
-                                                _buildCircleActionBtn(
-                                                  p: p,
-                                                  isDark: isDark,
-                                                  icon: Icons.chevron_left_rounded,
-                                                  tooltip: 'Kembali',
-                                                  onTap: () => Navigator.of(context).pop(),
-                                                ),
-                                                const SizedBox(width: 10),
-                                              ],
-                                              Expanded(
-                                                child: Column(
-                                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                                  children: [
-                                                    Row(
-                                                      children: [
-                                                        Text(
-                                                          'Denah Meja',
-                                                          style: TextStyle(
-                                                            fontSize: 24,
-                                                            fontWeight: FontWeight.w800,
-                                                            color: p.textPrimary,
-                                                            letterSpacing: -0.6,
-                                                            height: 1.1,
-                                                          ),
-                                                        ),
-                                                        const SizedBox(width: 8),
-                                                        Container(
-                                                          padding: const EdgeInsets.symmetric(
-                                                            horizontal: 8,
-                                                            vertical: 3,
-                                                          ),
-                                                          decoration: BoxDecoration(
-                                                            color: p.success.withValues(
-                                                              alpha: isDark ? 0.20 : 0.12,
-                                                            ),
-                                                            borderRadius: BorderRadius.circular(999),
-                                                          ),
-                                                          child: Row(
-                                                            mainAxisSize: MainAxisSize.min,
-                                                            children: [
-                                                              Container(
-                                                                width: 6,
-                                                                height: 6,
-                                                                decoration: BoxDecoration(
-                                                                  color: p.success,
-                                                                  shape: BoxShape.circle,
-                                                                ),
-                                                              ),
-                                                              const SizedBox(width: 4),
-                                                              Text(
-                                                                'LIVE',
-                                                                style: TextStyle(
-                                                                  color: p.success,
-                                                                  fontSize: 9.5,
-                                                                  fontWeight: FontWeight.w800,
-                                                                  letterSpacing: 0.4,
-                                                                ),
-                                                              ),
-                                                            ],
-                                                          ),
-                                                        ),
-                                                      ],
-                                                    ),
-                                                    const SizedBox(height: 2),
-                                                    Text(
-                                                      SessionStorage.instance.getLocationName() ?? 'Outlet Utama',
-                                                      style: TextStyle(
-                                                        fontSize: 12.5,
-                                                        fontWeight: FontWeight.w500,
-                                                        color: p.textSecondary,
-                                                      ),
-                                                      maxLines: 1,
-                                                      overflow: TextOverflow.ellipsis,
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                              _buildCircleActionBtn(
-                                                p: p,
-                                                isDark: isDark,
+                                          VeloraPageHeader(
+                                            title: 'Denah Meja',
+                                            subtitle: SessionStorage.instance.getLocationName() ?? 'Outlet Utama',
+                                            badge: const VeloraStatusPill(label: 'LIVE'),
+                                            showBackButton: canPop,
+                                            actions: [
+                                              VeloraCircleButton(
+                                                icon: Icons.refresh_rounded,
                                                 tooltip: 'Muat ulang',
+                                                isLoading: state.isLoading,
                                                 onTap: () => _cubit.loadTables(),
-                                                child: state.isLoading
-                                                    ? VeloraOrbitLoader.inline(
-                                                        size: 18,
-                                                        color: primaryColor,
-                                                      )
-                                                    : Icon(
-                                                        Icons.refresh_rounded,
-                                                        size: 19,
-                                                        color: p.textPrimary,
-                                                      ),
                                               ),
-                                              const SizedBox(width: 8),
-                                              _buildCircleActionBtn(
-                                                p: p,
-                                                isDark: isDark,
+                                              VeloraCircleButton(
+                                                icon: Icons.add_rounded,
+                                                iconSize: 20,
                                                 tooltip: 'Tambah Meja',
                                                 fillColor: primaryColor,
                                                 onTap: _showAddTableDialog,
-                                                child: const Icon(
-                                                  Icons.add_rounded,
-                                                  size: 20,
-                                                  color: Colors.white,
-                                                ),
                                               ),
-                                              const SizedBox(width: 6),
                                               PopupMenuButton<String>(
                                                 tooltip: 'Opsi lainnya',
                                                 padding: EdgeInsets.zero,
@@ -468,36 +377,14 @@ class _TablesScreenState extends State<TablesScreen> {
                                           const SizedBox(height: 14),
                                         ],
 
-                                        if (state.error != null)
-                                          Container(
-                                            margin: const EdgeInsets.only(bottom: 12),
-                                            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                                            decoration: BoxDecoration(
-                                              color: p.danger.withValues(alpha: 0.1),
-                                              borderRadius: BorderRadius.circular(16),
-                                              border: Border.all(color: p.danger.withValues(alpha: 0.25)),
-                                            ),
-                                            child: Row(
-                                              children: [
-                                                Icon(Icons.error_outline_rounded, color: p.danger, size: 18),
-                                                const SizedBox(width: 8),
-                                                Expanded(
-                                                  child: Text(
-                                                    state.error!,
-                                                    style: TextStyle(
-                                                      color: p.danger,
-                                                      fontSize: 12,
-                                                      fontWeight: FontWeight.w600,
-                                                    ),
-                                                  ),
-                                                ),
-                                                TextButton(
-                                                  onPressed: () => _cubit.loadTables(),
-                                                  child: const Text('Coba Lagi', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
-                                                ),
-                                              ],
-                                            ),
+                                        if (state.error != null) ...[
+                                          VeloraAlertBanner.error(
+                                            message: state.error!,
+                                            actionLabel: 'Coba Lagi',
+                                            onAction: () => _cubit.loadTables(),
                                           ),
+                                          const SizedBox(height: 12),
+                                        ],
 
                                         if (isWide)
                                           TableLayoutHeader(
@@ -757,44 +644,6 @@ class _TablesScreenState extends State<TablesScreen> {
             },
           );
         },
-      ),
-    );
-  }
-
-  Widget _buildCircleActionBtn({
-    required AppPalette p,
-    required bool isDark,
-    IconData? icon,
-    Widget? child,
-    Color? fillColor,
-    required String tooltip,
-    required VoidCallback onTap,
-  }) {
-    return Tooltip(
-      message: tooltip,
-      child: Material(
-        color: fillColor ?? p.surface,
-        shape: CircleBorder(
-          side: fillColor != null
-              ? BorderSide.none
-              : BorderSide(
-                  color: isDark
-                      ? Colors.white.withValues(alpha: 0.08)
-                      : p.line.withValues(alpha: 0.55),
-                ),
-        ),
-        elevation: 0,
-        child: InkWell(
-          onTap: onTap,
-          customBorder: const CircleBorder(),
-          child: SizedBox(
-            width: 40,
-            height: 40,
-            child: Center(
-              child: child ?? Icon(icon, size: 20, color: p.textPrimary),
-            ),
-          ),
-        ),
       ),
     );
   }

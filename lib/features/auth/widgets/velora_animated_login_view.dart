@@ -238,59 +238,17 @@ class _VeloraAnimatedLoginViewState extends State<VeloraAnimatedLoginView> {
 
         // Maintenance Mode Banner from HQ (`GET /v1/auth/settings`)
         if (widget.maintenanceMode) ...[
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
-            decoration: BoxDecoration(
-              color: p.warning.withValues(alpha: 0.14),
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: p.warning.withValues(alpha: 0.35)),
-            ),
-            child: Row(
-              children: [
-                Icon(Icons.engineering_rounded, size: 18, color: p.warning),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Text(
-                    'Sistem sedang dalam pemeliharaan berkala. Coba masuk kembali beberapa saat lagi.',
-                    style: TextStyle(
-                      fontSize: 12.5,
-                      fontWeight: FontWeight.w600,
-                      color: p.textPrimary,
-                    ),
-                  ),
-                ),
-              ],
-            ),
+          const VeloraAlertBanner.warning(
+            icon: Icons.engineering_rounded,
+            message:
+                'Sistem sedang dalam pemeliharaan berkala. Coba masuk kembali beberapa saat lagi.',
           ),
           const SizedBox(height: 14),
         ],
 
         // Animated Error Banner (shakeX on error)
         if (widget.errorMessage != null) ...[
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
-            decoration: BoxDecoration(
-              color: p.danger.withValues(alpha: 0.12),
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: p.danger.withValues(alpha: 0.3)),
-            ),
-            child: Row(
-              children: [
-                Icon(Icons.error_outline_rounded, size: 18, color: p.danger),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Text(
-                    widget.errorMessage!,
-                    style: TextStyle(
-                      fontSize: 12.5,
-                      fontWeight: FontWeight.w600,
-                      color: p.danger,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          )
+          VeloraAlertBanner.error(message: widget.errorMessage!)
               .animate()
               .fadeIn(duration: 200.ms)
               .shakeX(hz: 4, amount: 4, duration: 300.ms),

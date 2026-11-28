@@ -127,7 +127,7 @@ class OrderHeaderBar extends StatelessWidget {
                             backgroundColor: ctrl.memberTier != null
                                 ? const Color(0xFFD97706).withValues(alpha: 0.14)
                                 : (ctrl.customerName.isNotEmpty
-                                    ? const Color(0xFFE0E7FF)
+                                    ? const Color(0xFF6366F1).withValues(alpha: 0.14)
                                     : p.surfaceMuted),
                             child: Icon(
                               ctrl.memberTier != null

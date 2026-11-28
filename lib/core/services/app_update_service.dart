@@ -216,7 +216,7 @@ class AppUpdateService {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('Aplikasi sudah versi terbaru (v${current.versionName})'),
-          backgroundColor: Colors.green.shade700,
+          backgroundColor: context.palette.success,
           duration: const Duration(seconds: 3),
         ),
       );

@@ -27,7 +27,7 @@ class PharmacyCheckoutSafetyBanner extends StatelessWidget {
         decoration: BoxDecoration(
           color: const Color(0xFF059669).withValues(alpha: 0.14),
           borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: const Color(0xFFBBF7D0)),
+          border: Border.all(color: const Color(0xFF059669).withValues(alpha: 0.32)),
         ),
         child: Row(
           children: const [
@@ -50,7 +50,7 @@ class PharmacyCheckoutSafetyBanner extends StatelessWidget {
     }
 
     final hasContra = safetyAlerts.any((a) => a.level == ClinicalSafetyLevel.contraindication);
-    final borderColor = hasContra ? const Color(0xFFFECACA) : const Color(0xFFFED7AA);
+    final borderColor = hasContra ? const Color(0xFFDC2626).withValues(alpha: 0.30) : const Color(0xFFD97706).withValues(alpha: 0.32);
     final bgColor = hasContra ? const Color(0xFFDC2626).withValues(alpha: 0.14) : const Color(0xFFD97706).withValues(alpha: 0.14);
     final iconColor = hasContra ? ClinicalPalette.danger : ClinicalPalette.warning;
 

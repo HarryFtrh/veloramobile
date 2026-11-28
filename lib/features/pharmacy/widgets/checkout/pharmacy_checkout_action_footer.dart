@@ -74,7 +74,7 @@ class PharmacyCheckoutActionFooter extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: const Color(0xFF059669).withValues(alpha: 0.14),
                     borderRadius: BorderRadius.circular(6),
-                    border: Border.all(color: const Color(0xFFBBF7D0)),
+                    border: Border.all(color: const Color(0xFF059669).withValues(alpha: 0.32)),
                   ),
                   child: Text(
                     'Kembalian: ${CurrencyFormatter.formatRupiah(changeAmount)}',
@@ -107,7 +107,7 @@ class PharmacyCheckoutActionFooter extends StatelessWidget {
                   ? const SizedBox(
                       width: 24,
                       height: 24,
-                      child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2.5),
+                      child: VeloraOrbitLoader.inline(size: 22, color: Colors.white),
                     )
                   : Row(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -172,7 +172,7 @@ class PharmacyCheckoutMobileStickyBottomBar extends StatelessWidget {
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
           ),
           child: isProcessing
-              ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
+              ? const VeloraOrbitLoader.inline(size: 20, color: Colors.white)
               : Text(
                   'SELESAIKAN (${CurrencyFormatter.formatRupiah(grandTotal)})',
                   style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),

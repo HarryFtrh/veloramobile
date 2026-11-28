@@ -38,189 +38,51 @@ class _KitchenView extends StatelessWidget {
         child: Column(
           children: [
             if (!isWide || canPop)
-              Padding(
+              VeloraPageHeader(
+                title: 'Dapur',
+                subtitle: '${SessionStorage.instance.getLocationName() ?? "Outlet"} • Antrean Bar & Dapur',
+                badge: const VeloraStatusPill(label: 'LIVE KDS'),
+                showBackButton: canPop,
                 padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
-                child: Row(
-                  children: [
-                    if (canPop) ...[
-                      Material(
-                        color: p.surface,
-                        shape: CircleBorder(
-                          side: BorderSide(
-                            color: isDark
-                                ? Colors.white.withValues(alpha: 0.08)
-                                : p.line.withValues(alpha: 0.55),
-                          ),
-                        ),
-                        child: InkWell(
-                          customBorder: const CircleBorder(),
-                          onTap: () => Navigator.of(context).pop(),
-                          child: SizedBox(
-                            width: 40,
-                            height: 40,
-                            child: Icon(
-                              Icons.chevron_left_rounded,
-                              size: 22,
-                              color: p.textPrimary,
-                            ),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 10),
-                    ],
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            children: [
-                              Text(
-                                'Dapur',
-                                style: TextStyle(
-                                  fontSize: 24,
-                                  fontWeight: FontWeight.w800,
-                                  color: p.textPrimary,
-                                  letterSpacing: -0.6,
-                                  height: 1.1,
-                                ),
+                actions: [
+                  BlocBuilder<KitchenCubit, KitchenState>(
+                    builder: (context, state) {
+                      final isSoundOn =
+                          state is KitchenLoaded ? state.soundEnabled : true;
+                      return VeloraCircleButton(
+                        icon: isSoundOn
+                            ? Icons.volume_up_rounded
+                            : Icons.volume_off_rounded,
+                        iconColor: isSoundOn ? primaryColor : p.textSecondary,
+                        fillColor: isSoundOn
+                            ? primaryColor.withValues(alpha: isDark ? 0.22 : 0.12)
+                            : null,
+                        tooltip: isSoundOn
+                            ? 'Notifikasi Suara Aktif'
+                            : 'Notifikasi Suara Senyap',
+                        onTap: () {
+                          context.read<KitchenCubit>().toggleSound();
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                isSoundOn
+                                    ? '🔇 Notifikasi suara KDS dimatikan'
+                                    : '🔔 Notifikasi suara pesanan KDS diaktifkan',
                               ),
-                              const SizedBox(width: 8),
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 8,
-                                  vertical: 3,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: p.success.withValues(
-                                    alpha: isDark ? 0.20 : 0.12,
-                                  ),
-                                  borderRadius: BorderRadius.circular(999),
-                                ),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Container(
-                                      width: 6,
-                                      height: 6,
-                                      decoration: BoxDecoration(
-                                        color: p.success,
-                                        shape: BoxShape.circle,
-                                      ),
-                                    ),
-                                    const SizedBox(width: 4),
-                                    Text(
-                                      'LIVE KDS',
-                                      style: TextStyle(
-                                        color: p.success,
-                                        fontSize: 9.5,
-                                        fontWeight: FontWeight.w800,
-                                        letterSpacing: 0.3,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 2),
-                          Text(
-                            '${SessionStorage.instance.getLocationName() ?? "Outlet"} • Antrean Bar & Dapur',
-                            style: TextStyle(
-                              fontSize: 12.5,
-                              fontWeight: FontWeight.w500,
-                              color: p.textSecondary,
+                              duration: const Duration(seconds: 1),
                             ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ],
-                      ),
-                    ),
-                    BlocBuilder<KitchenCubit, KitchenState>(
-                      builder: (context, state) {
-                        final isSoundOn =
-                            state is KitchenLoaded ? state.soundEnabled : true;
-                        return Tooltip(
-                          message: isSoundOn
-                              ? 'Notifikasi Suara Aktif'
-                              : 'Notifikasi Suara Senyap',
-                          child: Material(
-                            color: isSoundOn
-                                ? primaryColor.withValues(alpha: isDark ? 0.22 : 0.12)
-                                : p.surface,
-                            shape: CircleBorder(
-                              side: BorderSide(
-                                color: isSoundOn
-                                    ? primaryColor.withValues(alpha: 0.28)
-                                    : (isDark
-                                        ? Colors.white.withValues(alpha: 0.08)
-                                        : p.line.withValues(alpha: 0.55)),
-                              ),
-                            ),
-                            child: InkWell(
-                              customBorder: const CircleBorder(),
-                              onTap: () {
-                                context.read<KitchenCubit>().toggleSound();
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(
-                                    content: Text(
-                                      isSoundOn
-                                          ? '🔇 Notifikasi suara KDS dimatikan'
-                                          : '🔔 Notifikasi suara pesanan KDS diaktifkan',
-                                    ),
-                                    duration: const Duration(seconds: 1),
-                                  ),
-                                );
-                              },
-                              child: SizedBox(
-                                width: 40,
-                                height: 40,
-                                child: Icon(
-                                  isSoundOn
-                                      ? Icons.volume_up_rounded
-                                      : Icons.volume_off_rounded,
-                                  color: isSoundOn
-                                      ? primaryColor
-                                      : p.textSecondary,
-                                  size: 19,
-                                ),
-                              ),
-                            ),
-                          ),
-                        );
-                      },
-                    ),
-                    const SizedBox(width: 8),
-                    Tooltip(
-                      message: 'Muat Ulang Antrean',
-                      child: Material(
-                        color: p.surface,
-                        shape: CircleBorder(
-                          side: BorderSide(
-                            color: isDark
-                                ? Colors.white.withValues(alpha: 0.08)
-                                : p.line.withValues(alpha: 0.55),
-                          ),
-                        ),
-                        child: InkWell(
-                          customBorder: const CircleBorder(),
-                          onTap: () => context
-                              .read<KitchenCubit>()
-                              .refresh(silent: false),
-                          child: SizedBox(
-                            width: 40,
-                            height: 40,
-                            child: Icon(
-                              Icons.refresh_rounded,
-                              color: p.textPrimary,
-                              size: 19,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
+                          );
+                        },
+                      );
+                    },
+                  ),
+                  VeloraCircleButton(
+                    icon: Icons.refresh_rounded,
+                    tooltip: 'Muat Ulang Antrean',
+                    onTap: () =>
+                        context.read<KitchenCubit>().refresh(silent: false),
+                  ),
+                ],
               ),
             Expanded(
               child: BlocConsumer<KitchenCubit, KitchenState>(

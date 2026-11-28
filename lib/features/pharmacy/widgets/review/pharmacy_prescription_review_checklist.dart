@@ -104,7 +104,7 @@ class PrescriptionReviewChecklist extends StatelessWidget {
                     Icon(
                       isChecked ? Icons.check_circle_rounded : Icons.radio_button_unchecked_rounded,
                       size: 16,
-                      color: isChecked ? emeraldPrimary : Colors.grey.shade400,
+                      color: isChecked ? emeraldPrimary : context.palette.textTertiary,
                     ),
                   ],
                 ),

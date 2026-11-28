@@ -59,14 +59,14 @@ class PharmacyMoreScreen extends StatelessWidget {
             ),
           ],
         ),
-        content: const Text(
+        content: Text(
           'Pastikan seluruh transaksi kasir apotek telah tersimpan sebelum keluar.',
-          style: TextStyle(fontSize: 13, color: Color(0xFF404943)),
+          style: TextStyle(fontSize: 13, color: ctx.palette.textSecondary),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Batal', style: TextStyle(color: Color(0xFF6D7A72))),
+            child: Text('Batal', style: TextStyle(color: ctx.palette.textSecondary)),
           ),
           FilledButton(
             style: FilledButton.styleFrom(
@@ -93,7 +93,7 @@ class PharmacyMoreScreen extends StatelessWidget {
     final roleTitle = user.roleDisplayName.isNotEmpty ? user.roleDisplayName : 'Tenaga Medis Farmasi';
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF4F6F4),
+      backgroundColor: context.palette.canvas,
       body: CustomScrollView(
         slivers: [
           // 1. Sleek Gradient Medical Header
@@ -242,12 +242,12 @@ class PharmacyMoreScreen extends StatelessWidget {
                       _buildModuleCard(
                         context: context,
                         icon: Icons.assignment_turned_in_rounded,
-                        iconBg: const Color(0xFFE8F5E9),
+                        iconBg: const Color(0xFF059669).withValues(alpha: 0.14),
                         iconColor: const Color(0xFF2E7D32),
                         title: 'Telaah Resep Dokter (Skrining 7 Benar)',
                         subtitle: 'Pemeriksaan administratif, farmasetik, klinis & DTD',
                         badgeText: 'Klinis',
-                        badgeColor: const Color(0xFFE8F5E9),
+                        badgeColor: const Color(0xFF059669).withValues(alpha: 0.14),
                         badgeTextColor: const Color(0xFF1B5E20),
                         destination: const PharmacyPrescriptionReviewPage(),
                       ),
@@ -255,12 +255,12 @@ class PharmacyMoreScreen extends StatelessWidget {
                       _buildModuleCard(
                         context: context,
                         icon: Icons.science_rounded,
-                        iconBg: const Color(0xFFEDE7F6),
+                        iconBg: const Color(0xFF8B5CF6).withValues(alpha: 0.14),
                         iconColor: const Color(0xFF673AB7),
                         title: 'Meja Racik & Etiket Thermal',
                         subtitle: 'Kalkulator pulveres DTD, mortar digital, cetak aturan pakai',
                         badgeText: 'Racikan',
-                        badgeColor: const Color(0xFFEDE7F6),
+                        badgeColor: const Color(0xFF8B5CF6).withValues(alpha: 0.14),
                         badgeTextColor: const Color(0xFF512DA8),
                         destination: const PharmacyCompoundingScreen(),
                       ),
@@ -268,7 +268,7 @@ class PharmacyMoreScreen extends StatelessWidget {
                       _buildModuleCard(
                         context: context,
                         icon: Icons.badge_outlined,
-                        iconBg: const Color(0xFFE0F7FA),
+                        iconBg: const Color(0xFF0891B2).withValues(alpha: 0.14),
                         iconColor: const Color(0xFF00838F),
                         title: 'Rekam Medis & Riwayat Pasien',
                         subtitle: 'Histori obat, profil alergi SatuSehat, dan copy resep',
@@ -362,7 +362,7 @@ class PharmacyMoreScreen extends StatelessWidget {
                       _buildModuleCard(
                         context: context,
                         icon: Icons.bar_chart_rounded,
-                        iconBg: const Color(0xFFF3E8FF),
+                        iconBg: const Color(0xFF8B5CF6).withValues(alpha: 0.14),
                         iconColor: const Color(0xFF7E22CE),
                         title: 'Dashboard Performa Apotek',
                         subtitle: 'Grafik transaksi, tren penjualan, dan produk terlaris',
@@ -372,7 +372,7 @@ class PharmacyMoreScreen extends StatelessWidget {
                       _buildModuleCard(
                         context: context,
                         icon: Icons.payments_rounded,
-                        iconBg: const Color(0xFFFCE7F3),
+                        iconBg: const Color(0xFFDB2777).withValues(alpha: 0.14),
                         iconColor: const Color(0xFFBE185D),
                         title: 'Buku Pengeluaran Kasir',
                         subtitle: 'Pencatatan kas kecil (petty cash) dan beban operasional toko',
@@ -434,7 +434,7 @@ class PharmacyMoreScreen extends StatelessWidget {
                           ),
                           style: OutlinedButton.styleFrom(
                             foregroundColor: const Color(0xFFBA1A1A),
-                            side: const BorderSide(color: Color(0xFFFFDAD6), width: 1.5),
+                            side: BorderSide(color: const Color(0xFFDC2626).withValues(alpha: 0.14), width: 1.5),
                             backgroundColor: const Color(0xFFFFDAD6).withValues(alpha: 0.2),
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                           ),
@@ -464,7 +464,7 @@ class PharmacyMoreScreen extends StatelessWidget {
       decoration: BoxDecoration(
         color: context.palette.surface,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE1E4DF)),
+        border: Border.all(color: context.palette.line),
         boxShadow: const [
           BoxShadow(
             color: Color(0x06000000),
@@ -496,20 +496,20 @@ class PharmacyMoreScreen extends StatelessWidget {
               },
             ),
           ),
-          Container(height: 28, width: 1, color: const Color(0xFFE1E4DF)),
+          Container(height: 28, width: 1, color: context.palette.line),
           Expanded(
             child: _buildQuickButton(
               context: context,
               icon: Icons.print_rounded,
               label: 'Set Printer',
-              color: const Color(0xFF1E293B),
+              color: context.palette.textPrimary,
               onTap: () {
                 AudioHelper.tapFeedback();
                 ReceiptPrinterService.instance.openSettings(context);
               },
             ),
           ),
-          Container(height: 28, width: 1, color: const Color(0xFFE1E4DF)),
+          Container(height: 28, width: 1, color: context.palette.line),
           Expanded(
             child: _buildQuickButton(
               context: context,
@@ -591,6 +591,14 @@ class PharmacyMoreScreen extends StatelessWidget {
     Color? badgeTextColor,
   }) {
     final p = context.palette;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final effectiveIconBg = isDark ? iconColor.withValues(alpha: 0.18) : iconBg;
+    final effectiveBadgeBg = isDark
+        ? (badgeTextColor ?? iconColor).withValues(alpha: 0.18)
+        : (badgeColor ?? p.surfaceMuted);
+    final effectiveBadgeFg = isDark
+        ? Color.lerp(badgeTextColor ?? iconColor, Colors.white, 0.35)!
+        : (badgeTextColor ?? p.textSecondary);
     return Container(
       decoration: BoxDecoration(
         color: p.surface,
@@ -622,7 +630,7 @@ class PharmacyMoreScreen extends StatelessWidget {
                   width: 42,
                   height: 42,
                   decoration: BoxDecoration(
-                    color: iconBg,
+                    color: effectiveIconBg,
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Center(
@@ -653,7 +661,7 @@ class PharmacyMoreScreen extends StatelessWidget {
                             Container(
                               padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                               decoration: BoxDecoration(
-                                color: badgeColor ?? p.surfaceMuted,
+                                color: effectiveBadgeBg,
                                 borderRadius: BorderRadius.circular(6),
                               ),
                               child: Text(
@@ -661,7 +669,7 @@ class PharmacyMoreScreen extends StatelessWidget {
                                 style: TextStyle(
                                   fontSize: 9.5,
                                   fontWeight: FontWeight.bold,
-                                  color: badgeTextColor ?? p.textSecondary,
+                                  color: effectiveBadgeFg,
                                 ),
                               ),
                             ),

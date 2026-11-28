@@ -45,6 +45,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Future<void> _toggleKeepScreenOn(bool val) async {
     setState(() => _keepScreenOn = val);
     await AudioHelper.setKeepScreenOn(val, saveLocal: true);
+    if (!mounted) return;
     _toast(val
         ? '☀️ Layar Selalu Menyala (Wakelock) diaktifkan'
         : '🌙 Layar mengikuti batas waktu tidur perangkat');
@@ -366,7 +367,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   SettingsTile(
                     icon: Icons.pin_rounded,
                     iconColor: const Color(0xFF059669),
-                    iconBgColor: const Color(0xFFD1FAE5),
+                    iconBgColor: const Color(0xFF059669).withValues(alpha: 0.14),
                     title: _hasPin == true ? 'Ubah PIN Cepat Kasir' : 'Atur PIN Cepat Kasir',
                     subtitle: 'Kunci layar POS & otorisasi kasir 4 digit',
                     trailing: Container(
@@ -389,7 +390,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   SettingsTile(
                     icon: Icons.devices_rounded,
                     iconColor: const Color(0xFF7C3AED),
-                    iconBgColor: const Color(0xFFEDE9FE),
+                    iconBgColor: const Color(0xFF8B5CF6).withValues(alpha: 0.14),
                     title: 'Sesi & Perangkat Aktif',
                     subtitle: 'Pantau terminal kasir yang sedang login',
                     onTap: () => _manageSessions(context),
@@ -419,7 +420,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   SettingsTile(
                     icon: _soundEnabled ? Icons.volume_up_rounded : Icons.volume_off_rounded,
                     iconColor: const Color(0xFF059669),
-                    iconBgColor: const Color(0xFFD1FAE5),
+                    iconBgColor: const Color(0xFF059669).withValues(alpha: 0.14),
                     title: 'Suara Bel Pesanan KDS & Panggilan',
                     subtitle: 'Bunyikan lonceng saat pesanan baru masuk di dapur',
                     trailing: Switch.adaptive(

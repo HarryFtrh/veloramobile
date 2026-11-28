@@ -48,7 +48,7 @@ class PharmacyPbfOrderCard extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                 decoration: BoxDecoration(
-                  color: isDueSoon ? const Color(0xFFFFDAD6) : const Color(0xFF0D9488).withValues(alpha: 0.12),
+                  color: isDueSoon ? const Color(0xFFDC2626).withValues(alpha: 0.14) : const Color(0xFF0D9488).withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(4),
                 ),
                 child: Text(

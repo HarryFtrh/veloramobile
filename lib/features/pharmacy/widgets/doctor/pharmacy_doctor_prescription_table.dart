@@ -111,7 +111,7 @@ class DoctorPrescriptionTable extends StatelessWidget {
               alignment: Alignment.center,
               child: Column(
                 children: [
-                  Icon(Icons.edit_note_rounded, size: 36, color: Colors.grey.shade400),
+                  Icon(Icons.edit_note_rounded, size: 36, color: context.palette.textTertiary),
                   const SizedBox(height: 6),
                   Text('Belum ada resep obat tertulis.', style: TextStyle(fontSize: 12, color: textMuted)),
                   const SizedBox(height: 8),

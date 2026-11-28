@@ -434,7 +434,7 @@ class _FnbOpenBillsSheetState extends State<FnbOpenBillsSheet>
                         ? SizedBox(
                             width: 16,
                             height: 16,
-                            child: CircularProgressIndicator(strokeWidth: 2, color: p.danger),
+                            child: VeloraOrbitLoader.inline(size: 16, color: p.danger),
                           )
                         : Icon(Icons.delete_outline_rounded, color: p.danger, size: 20),
                     style: IconButton.styleFrom(

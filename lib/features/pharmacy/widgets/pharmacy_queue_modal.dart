@@ -143,7 +143,7 @@ class _PharmacyQueueModalState extends State<PharmacyQueueModal> {
                         width: 40,
                         height: 40,
                         decoration: BoxDecoration(
-                          color: const Color(0xFFE2E7FF),
+                          color: primaryColor.withValues(alpha: 0.14),
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: const Icon(Icons.receipt_long_rounded, color: primaryColor, size: 22),
@@ -165,7 +165,7 @@ class _PharmacyQueueModalState extends State<PharmacyQueueModal> {
                             ),
                             Text(
                               'Klinik & Loket Apotek Farmasi',
-                              style: TextStyle(fontSize: 12, color: Color(0xFF6D7A72)),
+                              style: TextStyle(fontSize: 12, color: context.palette.textSecondary),
                               overflow: TextOverflow.ellipsis,
                             ),
                           ],
@@ -175,7 +175,7 @@ class _PharmacyQueueModalState extends State<PharmacyQueueModal> {
                   ),
                 ),
                 IconButton(
-                  icon: const Icon(Icons.close_rounded, color: Color(0xFF6D7A72)),
+                  icon: Icon(Icons.close_rounded, color: context.palette.textSecondary),
                   onPressed: () => Navigator.of(context).pop(),
                 ),
               ],
@@ -190,8 +190,8 @@ class _PharmacyQueueModalState extends State<PharmacyQueueModal> {
               onChanged: _onSearchChanged,
               decoration: InputDecoration(
                 hintText: 'Cari No. RM, Nama Pasien, atau Dokter...',
-                hintStyle: const TextStyle(fontSize: 13, color: Color(0xFF6D7A72)),
-                prefixIcon: const Icon(Icons.search_rounded, color: Color(0xFF6D7A72), size: 20),
+                hintStyle: TextStyle(fontSize: 13, color: context.palette.textSecondary),
+                prefixIcon: Icon(Icons.search_rounded, color: context.palette.textSecondary, size: 20),
                 contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                 filled: true,
                 fillColor: context.palette.surface,
@@ -229,10 +229,10 @@ class _PharmacyQueueModalState extends State<PharmacyQueueModal> {
           // Queue List
           Expanded(
             child: filtered.isEmpty
-                ? const Center(
+                ? Center(
                     child: Text(
                       'Tidak ada antrean pasien yang cocok.',
-                      style: TextStyle(color: Color(0xFF6D7A72)),
+                      style: TextStyle(color: context.palette.textSecondary),
                     ),
                   )
                 : ListView.separated(

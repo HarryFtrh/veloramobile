@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../../../core/widgets/offline_cached_image.dart';
 import '../../../core/design/tokens.dart';
 import '../../../core/utils/currency_formatter.dart';
 import '../../shared_pos/services/product_catalog_service.dart';
@@ -175,12 +176,11 @@ class _FnbModifierSheetState extends State<FnbModifierSheet> {
                 child: widget.product.imageUrl != null && widget.product.imageUrl!.isNotEmpty
                     ? ClipRRect(
                         borderRadius: BorderRadius.circular(10),
-                        child: Image.network(
-                          widget.product.imageUrl!,
+                        child: OfflineCachedImage(
+                          imageUrl: widget.product.imageUrl!,
                           fit: BoxFit.cover,
                           cacheWidth: 320,
-                          gaplessPlayback: true,
-                          errorBuilder: (_, _, _) => Icon(
+                          fallback: Icon(
                             Icons.coffee_rounded,
                             color: primaryColor,
                             size: 24,

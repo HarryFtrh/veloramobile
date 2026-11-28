@@ -1,6 +1,7 @@
 import '../../../core/utils/currency_formatter.dart';
 import '../../../core/design/tokens.dart';
 import 'package:material_ui/material_ui.dart';
+import '../../../core/widgets/offline_cached_image.dart';
 import '../models/customer_models.dart';
 
 class CustomerProductCard extends StatelessWidget {
@@ -41,12 +42,11 @@ class CustomerProductCard extends StatelessWidget {
               children: [
                 AspectRatio(
                   aspectRatio: 1.32,
-                  child: Image.network(
-                    item.imageUrl,
+                  child: OfflineCachedImage(
+                    imageUrl: item.imageUrl,
                     fit: BoxFit.cover,
                     cacheWidth: 360,
-                    gaplessPlayback: true,
-                    errorBuilder: (_, _, _) => Container(
+                    fallback: Container(
                       color: p.surfaceMuted,
                       child: Icon(
                         Icons.coffee,

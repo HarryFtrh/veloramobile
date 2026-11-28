@@ -296,7 +296,7 @@ class _PharmacyQueueScreenState extends State<PharmacyQueueScreen> {
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Icon(Icons.inbox_outlined, size: 48, color: Colors.grey.shade400),
+                              Icon(Icons.inbox_outlined, size: 48, color: context.palette.textTertiary),
                               const SizedBox(height: 12),
                               Text(
                                 _searchQuery.isNotEmpty

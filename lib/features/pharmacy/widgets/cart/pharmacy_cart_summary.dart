@@ -80,7 +80,7 @@ class PharmacyCartSummary extends StatelessWidget {
                 ),
                 Text(
                   CurrencyFormatter.format(taxAmount),
-                  style: const TextStyle(fontFamily: 'JetBrains Mono', fontSize: 11, color: Color(0xFF6D7A72)),
+                  style: TextStyle(fontFamily: 'JetBrains Mono', fontSize: 11, color: context.palette.textSecondary),
                 ),
               ],
             ),

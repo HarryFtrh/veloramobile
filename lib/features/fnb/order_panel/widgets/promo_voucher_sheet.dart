@@ -233,7 +233,7 @@ class _FnbDiscountSheetState extends State<FnbDiscountSheet> {
                 ),
                 IconButton(
                   icon: _isLoadingPromos
-                      ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
+                      ? const VeloraOrbitLoader.inline(size: 16)
                       : const Icon(Icons.refresh_rounded, size: 20),
                   tooltip: 'Tarik Ulang Promosi dari Server',
                   onPressed: _isLoadingPromos ? null : _loadDiscounts,
@@ -383,7 +383,7 @@ class _FnbDiscountSheetState extends State<FnbDiscountSheet> {
                   child: Center(
                     child: Column(
                       children: [
-                        CircularProgressIndicator(strokeWidth: 2, color: primaryColor),
+                        VeloraOrbitLoader.inline(size: 22, color: primaryColor),
                         const SizedBox(height: 10),
                         Text('Menghubungkan ke API promosi toko...', style: TextStyle(fontSize: 12, color: p.textSecondary)),
                       ],
@@ -778,7 +778,7 @@ class _FnbDiscountSheetState extends State<FnbDiscountSheet> {
                       label: const Text('Hapus', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
                       style: OutlinedButton.styleFrom(
                         foregroundColor: const Color(0xFFEF4444),
-                        side: const BorderSide(color: Color(0xFFFCA5A5)),
+                        side: BorderSide(color: const Color(0xFFEF4444).withValues(alpha: 0.35)),
                         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                       ),

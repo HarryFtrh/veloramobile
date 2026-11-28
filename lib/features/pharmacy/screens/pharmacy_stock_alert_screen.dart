@@ -169,7 +169,7 @@ class _PharmacyStockAlertScreenState extends State<PharmacyStockAlertScreen> {
                     decoration: BoxDecoration(
                       color: const Color(0xFFD97706).withValues(alpha: 0.14),
                       borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: const Color(0xFFFED7AA), width: 0.8),
+                      border: Border.all(color: const Color(0xFFD97706).withValues(alpha: 0.32), width: 0.8),
                     ),
                     child: const Icon(Icons.warning_amber_rounded, color: Color(0xFFEA580C), size: 22),
                   ),
@@ -299,7 +299,7 @@ class _PharmacyStockAlertScreenState extends State<PharmacyStockAlertScreen> {
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Icon(Icons.check_circle_outline_rounded, size: 48, color: Colors.green.shade400),
+                              Icon(Icons.check_circle_outline_rounded, size: 48, color: context.palette.success),
                               const SizedBox(height: 12),
                               Text(
                                 'Seluruh stok obat aman dan terkendali dalam siklus FEFO.',

@@ -309,7 +309,7 @@ class _CashierShiftBadgeState extends State<CashierShiftBadge> {
         child: SizedBox(
           width: 14,
           height: 14,
-          child: CircularProgressIndicator(strokeWidth: 2, color: primaryColor),
+          child: VeloraOrbitLoader.inline(size: 14, color: primaryColor),
         ),
       );
     }

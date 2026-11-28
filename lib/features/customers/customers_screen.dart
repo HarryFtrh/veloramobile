@@ -37,64 +37,11 @@ class CustomersScreen extends StatelessWidget {
               child: Column(
                 children: [
                   if (!isWide || canPop)
-                    Padding(
+                    VeloraPageHeader(
+                      title: 'Pelanggan',
+                      subtitle: 'Anggota loyalitas & buku hutang',
+                      showBackButton: canPop,
                       padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-                      child: Row(
-                        children: [
-                          if (canPop) ...[
-                            Material(
-                              color: p.surface,
-                              shape: CircleBorder(
-                                side: BorderSide(
-                                  color: isDark
-                                      ? Colors.white.withValues(alpha: 0.08)
-                                      : p.line.withValues(alpha: 0.55),
-                                ),
-                              ),
-                              child: InkWell(
-                                customBorder: const CircleBorder(),
-                                onTap: () => Navigator.of(context).pop(),
-                                child: SizedBox(
-                                  width: 40,
-                                  height: 40,
-                                  child: Icon(
-                                    Icons.chevron_left_rounded,
-                                    size: 22,
-                                    color: p.textPrimary,
-                                  ),
-                                ),
-                              ),
-                            ),
-                            const SizedBox(width: 10),
-                          ],
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  'Pelanggan',
-                                  style: TextStyle(
-                                    fontSize: 24,
-                                    fontWeight: FontWeight.w800,
-                                    color: p.textPrimary,
-                                    letterSpacing: -0.6,
-                                    height: 1.1,
-                                  ),
-                                ),
-                                const SizedBox(height: 2),
-                                Text(
-                                  'Anggota loyalitas & buku hutang',
-                                  style: TextStyle(
-                                    fontSize: 12.5,
-                                    fontWeight: FontWeight.w500,
-                                    color: p.textSecondary,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
                     ),
 
                   // Modern Pill-Segmented TabBar

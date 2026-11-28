@@ -237,7 +237,7 @@ Future<bool> showOpenShiftModal(
                           ? const SizedBox(
                               height: 22,
                               width: 22,
-                              child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                              child: VeloraOrbitLoader.inline(size: 20, color: Colors.white),
                             )
                           : const Text(
                               'BUKA LACI & REGISTER KASIR',

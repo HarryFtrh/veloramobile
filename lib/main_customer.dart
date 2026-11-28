@@ -42,6 +42,9 @@ class CustomerSelfOrderApp extends StatefulWidget {
 }
 
 class _CustomerSelfOrderAppState extends State<CustomerSelfOrderApp> {
+  static final ThemeData _lightTheme = AppTheme.build(AppFlavor.customer, Brightness.light);
+  static final ThemeData _darkTheme = AppTheme.build(AppFlavor.customer, Brightness.dark);
+
   bool _isChecking = true;
   bool _isLoggedIn = false;
 
@@ -81,8 +84,8 @@ class _CustomerSelfOrderAppState extends State<CustomerSelfOrderApp> {
         textDirection: TextDirection.ltr,
         child: child ?? const SizedBox.shrink(),
       ),
-      theme: AppTheme.build(AppFlavor.customer, Brightness.light),
-      darkTheme: AppTheme.build(AppFlavor.customer, Brightness.dark),
+      theme: _lightTheme,
+      darkTheme: _darkTheme,
       themeMode: ThemeMode.system,
       home: _isChecking
           ? Scaffold(

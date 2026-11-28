@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:material_ui/material_ui.dart';
+import 'offline_cached_image.dart';
 import '../config/business_vertical.dart';
 import '../storage/session_storage.dart';
 import '../../features/shared_pos/models/pos_catalog_models.dart';
@@ -66,28 +67,26 @@ class StoreLogoAvatar extends StatelessWidget {
           width: size,
           height: size,
           color: Colors.white,
-          child: Image.network(
-            resolvedUrl,
+          child: SizedBox(
             width: size,
             height: size,
-            cacheWidth: (size * 2).toInt(),
-            fit: BoxFit.contain,
-            gaplessPlayback: true,
-            errorBuilder: (_, _, _) {
-              final fallback = PosProduct.resolveImageFallbackUrl(resolvedUrl);
-              if (fallback != null) {
-                return Image.network(
-                  fallback,
-                  width: size,
-                  height: size,
-                  cacheWidth: (size * 2).toInt(),
-                  fit: BoxFit.contain,
-                  gaplessPlayback: true,
-                  errorBuilder: (_, _, _) => _buildFallback(effectiveBrand, radius),
-                );
-              }
-              return _buildFallback(effectiveBrand, radius);
-            },
+            child: OfflineCachedImage(
+              imageUrl: resolvedUrl,
+              cacheWidth: (size * 2).toInt(),
+              fit: BoxFit.contain,
+              fallback: () {
+                final fallbackUrl = PosProduct.resolveImageFallbackUrl(resolvedUrl);
+                if (fallbackUrl != null) {
+                  return OfflineCachedImage(
+                    imageUrl: fallbackUrl,
+                    cacheWidth: (size * 2).toInt(),
+                    fit: BoxFit.contain,
+                    fallback: _buildFallback(effectiveBrand, radius),
+                  );
+                }
+                return _buildFallback(effectiveBrand, radius);
+              }(),
+            ),
           ),
         ),
       );

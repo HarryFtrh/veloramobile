@@ -57,7 +57,7 @@ class CompoundingPatientRecipeCard extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFE2E7FF),
+                  color: const Color(0xFF6366F1).withValues(alpha: 0.14),
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: Text(
@@ -92,9 +92,9 @@ class CompoundingPatientRecipeCard extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF3E8FF),
+                  color: const Color(0xFF8B5CF6).withValues(alpha: 0.14),
                   borderRadius: BorderRadius.circular(6),
-                  border: Border.all(color: const Color(0xFFDDD6FE), width: 0.8),
+                  border: Border.all(color: const Color(0xFF8B5CF6).withValues(alpha: 0.32), width: 0.8),
                 ),
                 child: Text(
                   isDtd ? 'Metode: d.t.d (Dosis Tunggal)' : 'Metode: Non-dtd (Bagi Rata)',

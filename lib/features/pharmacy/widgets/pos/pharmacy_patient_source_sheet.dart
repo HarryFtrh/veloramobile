@@ -28,7 +28,7 @@ class PharmacyPatientSourceSheet extends StatelessWidget {
     return showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: Colors.white,
+      backgroundColor: context.palette.surface,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -71,9 +71,9 @@ class PharmacyPatientSourceSheet extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 4),
-            const Text(
+            Text(
               'Muat data dari antrean resep poli klinik atau input identitas langsung',
-              style: TextStyle(color: Color(0xFF6D7A72), fontSize: 12),
+              style: TextStyle(color: context.palette.textSecondary, fontSize: 12),
             ),
             const SizedBox(height: 16),
             ListTile(
@@ -95,11 +95,11 @@ class PharmacyPatientSourceSheet extends StatelessWidget {
                 'Antrean Klinik & Billing Pasien',
                 style: TextStyle(fontFamily: 'Plus Jakarta Sans', fontWeight: FontWeight.bold, fontSize: 13.5),
               ),
-              subtitle: const Text(
+              subtitle: Text(
                 'Pilih pasien dari loket poli rawat jalan / dokter klinik',
-                style: TextStyle(fontSize: 11, color: Color(0xFF6D7A72)),
+                style: TextStyle(fontSize: 11, color: context.palette.textSecondary),
               ),
-              trailing: const Icon(Icons.chevron_right_rounded, color: Color(0xFF6D7A72)),
+              trailing: Icon(Icons.chevron_right_rounded, color: context.palette.textSecondary),
               onTap: () {
                 Navigator.pop(context);
                 onOpenQueue();
@@ -125,11 +125,11 @@ class PharmacyPatientSourceSheet extends StatelessWidget {
                 'Edit Identitas Pasien Manual',
                 style: TextStyle(fontFamily: 'Plus Jakarta Sans', fontWeight: FontWeight.bold, fontSize: 13.5),
               ),
-              subtitle: const Text(
+              subtitle: Text(
                 'Ketik manual nama pasien, No. RM, dokter perujuk, dan alergi',
-                style: TextStyle(fontSize: 11, color: Color(0xFF6D7A72)),
+                style: TextStyle(fontSize: 11, color: context.palette.textSecondary),
               ),
-              trailing: const Icon(Icons.chevron_right_rounded, color: Color(0xFF6D7A72)),
+              trailing: Icon(Icons.chevron_right_rounded, color: context.palette.textSecondary),
               onTap: () {
                 Navigator.pop(context);
                 onOpenManualDialog();
@@ -156,11 +156,11 @@ class PharmacyPatientSourceSheet extends StatelessWidget {
                   'Reset ke Pelanggan Walk-in (Umum)',
                   style: TextStyle(fontFamily: 'Plus Jakarta Sans', fontWeight: FontWeight.bold, fontSize: 13.5),
                 ),
-                subtitle: const Text(
+                subtitle: Text(
                   'Hapus data pasien klinik & kembali ke transaksi umum',
-                  style: TextStyle(fontSize: 11, color: Color(0xFF6D7A72)),
+                  style: TextStyle(fontSize: 11, color: context.palette.textSecondary),
                 ),
-                trailing: const Icon(Icons.chevron_right_rounded, color: Color(0xFF6D7A72)),
+                trailing: Icon(Icons.chevron_right_rounded, color: context.palette.textSecondary),
                 onTap: () {
                   Navigator.pop(context);
                   onResetToWalkIn();

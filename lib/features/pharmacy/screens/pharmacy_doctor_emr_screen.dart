@@ -166,7 +166,7 @@ class _PharmacyDoctorEmrScreenState extends State<PharmacyDoctorEmrScreen> {
                       const SizedBox(height: 10),
                       Expanded(
                         child: filtered.isEmpty
-                            ? const Center(child: Text('Tidak ada obat ditemukan', style: TextStyle(color: Colors.grey)))
+                            ? Center(child: Text('Tidak ada obat ditemukan', style: TextStyle(color: context.palette.textSecondary)))
                             : ListView.separated(
                                 itemCount: filtered.length,
                                 separatorBuilder: (_, idx) => const Divider(height: 1),

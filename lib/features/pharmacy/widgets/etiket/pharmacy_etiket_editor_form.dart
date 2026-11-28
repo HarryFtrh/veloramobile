@@ -57,7 +57,7 @@ class PharmacyEtiketEditorForm extends StatelessWidget {
             ChoiceChip(
               label: const Text('Etiket Biru (Obat Luar)'),
               selected: isLuar,
-              selectedColor: const Color(0xFFBAE6FD),
+              selectedColor: const Color(0xFF0284C7).withValues(alpha: 0.32),
               backgroundColor: context.palette.surfaceMuted,
               labelStyle: TextStyle(
                 fontFamily: 'Plus Jakarta Sans',

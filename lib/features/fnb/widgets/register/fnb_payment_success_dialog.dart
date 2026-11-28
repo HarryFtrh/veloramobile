@@ -494,7 +494,7 @@ class _FnbPaymentSuccessDialogState extends State<FnbPaymentSuccessDialog> {
                           ? const SizedBox(
                               width: 14,
                               height: 14,
-                              child: CircularProgressIndicator(strokeWidth: 2),
+                              child: VeloraOrbitLoader.inline(size: 14),
                             )
                           : const Icon(Icons.print_rounded, size: 16),
                       label: FittedBox(
@@ -548,7 +548,7 @@ class _FnbPaymentSuccessDialogState extends State<FnbPaymentSuccessDialog> {
                           ? const SizedBox(
                               width: 14,
                               height: 14,
-                              child: CircularProgressIndicator(strokeWidth: 2),
+                              child: VeloraOrbitLoader.inline(size: 14),
                             )
                           : const Icon(Icons.point_of_sale_rounded, size: 16),
                       label: const FittedBox(
@@ -560,7 +560,7 @@ class _FnbPaymentSuccessDialogState extends State<FnbPaymentSuccessDialog> {
                       ),
                       style: OutlinedButton.styleFrom(
                         foregroundColor: const Color(0xFFD97706),
-                        side: const BorderSide(color: Color(0xFFFCD34D), width: 1.2),
+                        side: BorderSide(color: const Color(0xFFD97706).withValues(alpha: 0.35), width: 1.2),
                         backgroundColor: const Color(0xFFD97706).withValues(alpha: 0.05),
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                         padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),

@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 enum AppFlavor {
   fnb,
   customer,
@@ -44,6 +46,9 @@ class AppConfig {
 
   static void initialize(AppConfig config) {
     instance = config;
+    if (kReleaseMode) {
+      debugPrint = (String? message, {int? wrapWidth}) {};
+    }
   }
 
   bool get isFnb => flavor == AppFlavor.fnb;

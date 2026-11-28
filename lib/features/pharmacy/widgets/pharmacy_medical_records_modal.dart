@@ -41,9 +41,9 @@ class PharmacyMedicalRecordsModal extends StatefulWidget {
           maxWidth: 620,
         ),
         child: Container(
-          decoration: const BoxDecoration(
-            color: Color(0xFFFAF8FF),
-            borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+          decoration: BoxDecoration(
+            color: ctx.palette.canvas,
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
           ),
           child: PharmacyMedicalRecordsModal(
             initialRm: initialRm,
@@ -276,7 +276,7 @@ class _PharmacyMedicalRecordsModalState extends State<PharmacyMedicalRecordsModa
                     const SliverPadding(
                       padding: EdgeInsets.all(24),
                       sliver: SliverToBoxAdapter(
-                        child: Center(child: CircularProgressIndicator(color: emeraldPrimary)),
+                        child: Center(child: VeloraOrbitLoader.inline(size: 28, color: emeraldPrimary)),
                       ),
                     )
                   else if (_history.isNotEmpty)

@@ -106,7 +106,7 @@ class PharmacyMedicationHistoryTile extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: const Color(0xFF059669).withValues(alpha: 0.14),
                       borderRadius: BorderRadius.circular(6),
-                      border: Border.all(color: const Color(0xFFBBF7D0)),
+                      border: Border.all(color: const Color(0xFF059669).withValues(alpha: 0.32)),
                     ),
                     child: const Row(
                       mainAxisSize: MainAxisSize.min,

@@ -223,7 +223,7 @@ Future<void> showShiftReportModal(
                                     size: 18,
                                     color: summary.difference == 0
                                         ? p.tertiary
-                                        : (summary.difference > 0 ? Colors.blue.shade700 : p.danger),
+                                        : (summary.difference > 0 ? const Color(0xFF0284C7) : p.danger),
                                   ),
                                   const SizedBox(width: 8),
                                   Expanded(
@@ -238,7 +238,7 @@ Future<void> showShiftReportModal(
                                         fontWeight: FontWeight.w800,
                                         color: summary.difference == 0
                                             ? p.tertiary
-                                            : (summary.difference > 0 ? Colors.blue.shade800 : p.danger),
+                                            : (summary.difference > 0 ? p.info : p.danger),
                                       ),
                                     ),
                                   ),

@@ -26,7 +26,7 @@ class PharmacyStockAlertKpiCards extends StatelessWidget {
               label: 'ED < 30 Hari',
               value: '$criticalCount Batch',
               color: const Color(0xFFBA1A1A),
-              bg: const Color(0xFFFFDAD6),
+              bg: const Color(0xFFDC2626).withValues(alpha: 0.14),
               icon: Icons.error_outline_rounded,
             ),
           ),

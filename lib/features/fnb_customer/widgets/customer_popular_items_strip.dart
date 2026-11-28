@@ -1,5 +1,6 @@
 import '../../../core/utils/currency_formatter.dart';
 import 'package:material_ui/material_ui.dart';
+import '../../../core/widgets/offline_cached_image.dart';
 
 import '../../../core/design/tokens.dart';
 import '../../shared_pos/services/product_catalog_service.dart';
@@ -94,13 +95,11 @@ class CustomerPopularItemsStrip extends StatelessWidget {
                               width: 68,
                               height: 68,
                               child: item.imageUrl.isNotEmpty
-                                  ? Image.network(
-                                      item.imageUrl,
+                                  ? OfflineCachedImage(
+                                      imageUrl: item.imageUrl,
                                       fit: BoxFit.cover,
                                       cacheWidth: 160,
-                                      cacheHeight: 160,
-                                      gaplessPlayback: true,
-                                      errorBuilder: (_, _, _) => Container(
+                                      fallback: Container(
                                         color: palette.surfaceMuted,
                                         child: Icon(Icons.coffee, color: primaryColor),
                                       ),

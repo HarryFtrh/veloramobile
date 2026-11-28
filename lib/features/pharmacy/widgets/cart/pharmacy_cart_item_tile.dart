@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../../../../core/widgets/offline_cached_image.dart';
 import '../../../../core/design/tokens.dart';
 import '../../../../core/utils/currency_formatter.dart';
 import '../../../../core/utils/audio_helper.dart';
@@ -73,15 +74,15 @@ class PharmacyCartItemTile extends StatelessWidget {
                         if (imgUrl != null) ...[
                           ClipRRect(
                             borderRadius: BorderRadius.circular(6),
-                            child: Image.network(
-                              imgUrl!,
+                            child: SizedBox(
                               width: 26,
                               height: 26,
-                              cacheWidth: 80,
-                              cacheHeight: 80,
-                              fit: BoxFit.cover,
-                              gaplessPlayback: true,
-                              errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                              child: OfflineCachedImage(
+                                imageUrl: imgUrl!,
+                                cacheWidth: 80,
+                                fit: BoxFit.cover,
+                                fallback: const SizedBox.shrink(),
+                              ),
                             ),
                           ),
                           const SizedBox(width: 6),
@@ -97,9 +98,9 @@ class PharmacyCartItemTile extends StatelessWidget {
                             borderRadius: BorderRadius.circular(4),
                             border: Border.all(
                               color: isRx
-                                  ? const Color(0xFFFECACA)
+                                  ? const Color(0xFFDC2626).withValues(alpha: 0.30)
                                   : isAlkes
-                                      ? const Color(0xFFBAE6FD)
+                                      ? const Color(0xFF0284C7).withValues(alpha: 0.32)
                                       : const Color(0xFFA7F3D0),
                             ),
                           ),

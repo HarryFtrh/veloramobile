@@ -115,7 +115,7 @@ class _ReturnScreenState extends State<ReturnScreen> {
         ],
       ),
     );
-    if (ok != true) return;
+    if (ok != true || !mounted) return;
 
     setState(() {
       _submitting = true;
@@ -262,7 +262,7 @@ class _ReturnScreenState extends State<ReturnScreen> {
             ? const SizedBox(
                 width: 20,
                 height: 20,
-                child: CircularProgressIndicator(strokeWidth: 2),
+                child: VeloraOrbitLoader.inline(size: 18),
               )
             : const Text('Proses retur'),
       ),

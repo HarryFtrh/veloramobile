@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import '../../../../core/widgets/velora_loading.dart';
+import '../../../../core/design/tokens.dart';
 import '../pharmacy_drug_card.dart';
 
 /// Catalog View for Pharmacy POS Screen: handles loading, remote searching, empty states, and Grid/List switching
@@ -57,15 +57,15 @@ class PharmacyCatalogView extends StatelessWidget {
             Icon(
               Icons.medication_liquid_outlined,
               size: 48,
-              color: Colors.grey.shade400,
+              color: context.palette.textTertiary,
             ),
             const SizedBox(height: 12),
             Text(
               searchQuery.isNotEmpty
                   ? 'Tidak ada obat yang cocok dengan "$searchQuery"'
                   : 'Katalog Obat Belum Terisi',
-              style: const TextStyle(
-                color: Color(0xFF6D7A72),
+              style: TextStyle(
+                color: context.palette.textSecondary,
                 fontSize: 13,
                 fontWeight: FontWeight.normal,
               ),

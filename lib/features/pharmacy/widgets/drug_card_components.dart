@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../../../core/widgets/offline_cached_image.dart';
 import '../../../core/design/tokens.dart';
 import '../../../core/utils/currency_formatter.dart';
 import '../../shared_pos/services/product_catalog_service.dart';
@@ -115,45 +116,45 @@ class DrugClassBadge extends StatelessWidget {
     final Widget icon;
 
     if (classification.isNarkotika) {
-      bgColor = const Color(0xFFFFE4E6);
-      borderColor = const Color(0xFFFDA4AF);
-      textColor = const Color(0xFF9F1239);
+      bgColor = const Color(0xFFE11D48).withValues(alpha: 0.14);
+      borderColor = const Color(0xFFE11D48).withValues(alpha: 0.32);
+      textColor = const Color(0xFFE11D48);
       label = 'Narkotika';
       icon = Container(
         width: 7,
         height: 7,
-        decoration: const BoxDecoration(color: Color(0xFF9F1239), shape: BoxShape.circle),
+        decoration: const BoxDecoration(color: Color(0xFFE11D48), shape: BoxShape.circle),
       );
     } else if (classification.isPsikotropika) {
-      bgColor = const Color(0xFFEDE9FE);
-      borderColor = const Color(0xFFDDD6FE);
-      textColor = const Color(0xFF5B21B6);
+      bgColor = const Color(0xFF8B5CF6).withValues(alpha: 0.14);
+      borderColor = const Color(0xFF8B5CF6).withValues(alpha: 0.32);
+      textColor = const Color(0xFF8B5CF6);
       label = 'Psikotropika';
       icon = Container(
         width: 7,
         height: 7,
-        decoration: const BoxDecoration(color: Color(0xFF5B21B6), shape: BoxShape.circle),
+        decoration: const BoxDecoration(color: Color(0xFF8B5CF6), shape: BoxShape.circle),
       );
     } else if (classification.isBebasTerbatas) {
-      bgColor = const Color(0xFFDBEAFE);
-      borderColor = const Color(0xFFBFDBFE);
-      textColor = const Color(0xFF1E40AF);
+      bgColor = const Color(0xFF2563EB).withValues(alpha: 0.14);
+      borderColor = const Color(0xFF2563EB).withValues(alpha: 0.32);
+      textColor = const Color(0xFF2563EB);
       label = 'Bebas Terbatas';
       icon = Container(
         width: 7,
         height: 7,
-        decoration: const BoxDecoration(color: Color(0xFF1E40AF), shape: BoxShape.circle),
+        decoration: const BoxDecoration(color: Color(0xFF2563EB), shape: BoxShape.circle),
       );
     } else if (classification.isRx) {
-      bgColor = const Color(0xFFFFDAD6);
-      borderColor = const Color(0xFFFCA5A5);
-      textColor = const Color(0xFFBA1A1A);
+      bgColor = const Color(0xFFDC2626).withValues(alpha: 0.14);
+      borderColor = const Color(0xFFDC2626).withValues(alpha: 0.32);
+      textColor = const Color(0xFFDC2626);
       label = 'Rx Keras';
       icon = Container(
         width: 8,
         height: 8,
         decoration: const BoxDecoration(
-          color: Color(0xFFBA1A1A),
+          color: Color(0xFFDC2626),
           shape: BoxShape.circle,
         ),
         alignment: Alignment.center,
@@ -169,13 +170,13 @@ class DrugClassBadge extends StatelessWidget {
       );
     } else if (classification.isAlkes) {
       bgColor = const Color(0xFF0284C7).withValues(alpha: 0.14);
-      borderColor = const Color(0xFFBAE6FD);
+      borderColor = const Color(0xFF0284C7).withValues(alpha: 0.32);
       textColor = const Color(0xFF0369A1);
       label = 'Alkes';
       icon = const Icon(Icons.medical_services_outlined, size: 9.5, color: Color(0xFF0369A1));
     } else {
       bgColor = const Color(0xFF059669).withValues(alpha: 0.14);
-      borderColor = const Color(0xFFBBF7D0);
+      borderColor = const Color(0xFF059669).withValues(alpha: 0.32);
       textColor = const Color(0xFF166534);
       final rawName = item['category']?.toString();
       label = (rawName != null && rawName.isNotEmpty && rawName != 'Semua' && rawName != 'Umum')
@@ -241,13 +242,17 @@ class DrugStockBadge extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2.5),
       decoration: BoxDecoration(
         color: isOut
-            ? const Color(0xFFFFDAD6)
-            : (isLow ? const Color(0xFFD97706).withValues(alpha: 0.14) : Colors.white.withValues(alpha: 0.94)),
+            ? const Color(0xFFDC2626).withValues(alpha: 0.14)
+            : (isLow
+                ? const Color(0xFFD97706).withValues(alpha: 0.14)
+                : context.palette.surface.withValues(alpha: 0.94)),
         borderRadius: BorderRadius.circular(6),
         border: Border.all(
           color: isOut
-              ? const Color(0xFFFCA5A5)
-              : (isLow ? const Color(0xFFFED7AA) : context.palette.line),
+              ? const Color(0xFFDC2626).withValues(alpha: 0.35)
+              : (isLow
+                  ? const Color(0xFFD97706).withValues(alpha: 0.35)
+                  : context.palette.line),
           width: 0.8,
         ),
         boxShadow: const [
@@ -316,20 +321,20 @@ class DrugThumbnailWidget extends StatelessWidget {
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: classification.isRx
-              ? [const Color(0xFFFFF1F2), const Color(0xFFFFE4E6)]
+              ? [const Color(0xFFE11D48).withValues(alpha: 0.10), const Color(0xFFE11D48).withValues(alpha: 0.18)]
               : classification.isAlkes
-                  ? [const Color(0xFFF0F9FF), const Color(0xFF0284C7).withValues(alpha: 0.14)]
-                  : [const Color(0xFF059669).withValues(alpha: 0.14), const Color(0xFF059669).withValues(alpha: 0.14)],
+                  ? [const Color(0xFF0284C7).withValues(alpha: 0.10), const Color(0xFF0284C7).withValues(alpha: 0.18)]
+                  : [const Color(0xFF059669).withValues(alpha: 0.10), const Color(0xFF059669).withValues(alpha: 0.18)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         borderRadius: effectiveRadius,
         border: Border.all(
           color: classification.isRx
-              ? const Color(0xFFFECACA).withValues(alpha: 0.6)
+              ? const Color(0xFFE11D48).withValues(alpha: 0.28)
               : classification.isAlkes
-                  ? const Color(0xFFBAE6FD).withValues(alpha: 0.6)
-                  : const Color(0xFFBBF7D0).withValues(alpha: 0.6),
+                  ? const Color(0xFF0284C7).withValues(alpha: 0.28)
+                  : const Color(0xFF059669).withValues(alpha: 0.28),
           width: 0.8,
         ),
       ),
@@ -355,15 +360,6 @@ class DrugThumbnailWidget extends StatelessWidget {
       return fallback;
     }
 
-    final loadingBox = Container(
-      width: effectiveW,
-      height: effectiveH,
-      decoration: BoxDecoration(
-        color: context.palette.canvas,
-        borderRadius: effectiveRadius,
-      ),
-    );
-
     final String? altUrl = ProductCatalogService.resolveImageFallbackUrl(imgUrl);
 
     return ClipRRect(
@@ -378,29 +374,18 @@ class DrugThumbnailWidget extends StatelessWidget {
         ),
         padding: const EdgeInsets.all(6),
         alignment: Alignment.center,
-        child: Image.network(
-          imgUrl,
+        child: OfflineCachedImage(
+          imageUrl: imgUrl,
           fit: BoxFit.contain,
-          alignment: Alignment.center,
           cacheWidth: effectiveW != null ? (effectiveW * 2.5).toInt() : 320,
-          gaplessPlayback: true,
-          loadingBuilder: (context, child, loadingProgress) {
-            if (loadingProgress == null) return child;
-            return loadingBox;
-          },
-          errorBuilder: (context, error, stackTrace) {
-            if (altUrl != null && altUrl != imgUrl) {
-              return Image.network(
-                altUrl,
-                fit: BoxFit.contain,
-                alignment: Alignment.center,
-                cacheWidth: effectiveW != null ? (effectiveW * 2.5).toInt() : 320,
-                gaplessPlayback: true,
-                errorBuilder: (_, _, _) => fallback,
-              );
-            }
-            return fallback;
-          },
+          fallback: (altUrl != null && altUrl != imgUrl)
+              ? OfflineCachedImage(
+                  imageUrl: altUrl,
+                  fit: BoxFit.contain,
+                  cacheWidth: effectiveW != null ? (effectiveW * 2.5).toInt() : 320,
+                  fallback: fallback,
+                )
+              : fallback,
         ),
       ),
     );
@@ -441,17 +426,17 @@ class BatchExpBadge extends StatelessWidget {
 
     if (isExpired) {
       bgColor = const Color(0xFFDC2626).withValues(alpha: 0.14);
-      borderColor = const Color(0xFFFECACA);
+      borderColor = const Color(0xFFDC2626).withValues(alpha: 0.30);
       textColor = const Color(0xFF991B1B);
       iconColor = const Color(0xFFDC2626);
     } else if (isCritical) {
-      bgColor = const Color(0xFFFFF1F2);
-      borderColor = const Color(0xFFFFE4E6);
+      bgColor = const Color(0xFFE11D48).withValues(alpha: 0.12);
+      borderColor = const Color(0xFFE11D48).withValues(alpha: 0.14);
       textColor = const Color(0xFFBE123C);
       iconColor = const Color(0xFFE11D48);
     } else if (isWarning) {
       bgColor = const Color(0xFFD97706).withValues(alpha: 0.14);
-      borderColor = const Color(0xFFFED7AA);
+      borderColor = const Color(0xFFD97706).withValues(alpha: 0.32);
       textColor = const Color(0xFFC2410C);
       iconColor = const Color(0xFFEA580C);
     } else {
@@ -538,7 +523,7 @@ class BatchExpBadge extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 0.5),
               decoration: BoxDecoration(
-                color: const Color(0xFFE0E7FF),
+                color: const Color(0xFF6366F1).withValues(alpha: 0.14),
                 borderRadius: BorderRadius.circular(3),
               ),
               child: Text(

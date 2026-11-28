@@ -28,8 +28,8 @@ class PharmacyStockAlertModalCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
           color: isNearExpiry
-              ? const Color(0xFFFED7AA)
-              : (isCritical ? const Color(0xFFFFCDD2) : context.palette.line),
+              ? const Color(0xFFD97706).withValues(alpha: 0.32)
+              : (isCritical ? const Color(0xFFDC2626).withValues(alpha: 0.30) : context.palette.line),
         ),
         boxShadow: const [
           BoxShadow(
@@ -52,7 +52,7 @@ class PharmacyStockAlertModalCard extends StatelessWidget {
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFFFDAD6),
+                          color: const Color(0xFFDC2626).withValues(alpha: 0.14),
                           borderRadius: BorderRadius.circular(4),
                         ),
                         child: const Text(
@@ -100,7 +100,7 @@ class PharmacyStockAlertModalCard extends StatelessWidget {
           const SizedBox(height: 6),
           Text(
             item.category,
-            style: const TextStyle(fontSize: 11.5, color: Color(0xFF6D7A72)),
+            style: TextStyle(fontSize: 11.5, color: context.palette.textSecondary),
           ),
           const SizedBox(height: 8),
 
@@ -133,7 +133,7 @@ class PharmacyStockAlertModalCard extends StatelessWidget {
                       color: isNearExpiry ? const Color(0xFFD97706).withValues(alpha: 0.14) : context.palette.canvas,
                       borderRadius: BorderRadius.circular(4),
                       border: Border.all(
-                        color: isNearExpiry ? const Color(0xFFFED7AA) : context.palette.line,
+                        color: isNearExpiry ? const Color(0xFFD97706).withValues(alpha: 0.32) : context.palette.line,
                       ),
                     ),
                     child: Text(
@@ -142,7 +142,7 @@ class PharmacyStockAlertModalCard extends StatelessWidget {
                         fontFamily: 'JetBrains Mono',
                         fontSize: 10.5,
                         fontWeight: FontWeight.w700,
-                        color: isNearExpiry ? const Color(0xFFEA580C) : const Color(0xFF6D7A72),
+                        color: isNearExpiry ? const Color(0xFFEA580C) : context.palette.textSecondary,
                       ),
                     ),
                   ),

@@ -184,7 +184,7 @@ Future<void> showPettyCashModal(
                               ? const SizedBox(
                                   height: 18,
                                   width: 18,
-                                  child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                                  child: VeloraOrbitLoader.inline(size: 18, color: Colors.white),
                                 )
                               : const Text('Simpan Kas', style: TextStyle(fontWeight: FontWeight.w700)),
                         ),

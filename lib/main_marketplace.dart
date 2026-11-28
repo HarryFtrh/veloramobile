@@ -44,6 +44,9 @@ void main() async {
 class VeloraMarketplaceApp extends StatelessWidget {
   const VeloraMarketplaceApp({super.key});
 
+  static final ThemeData _lightTheme = AppTheme.build(AppFlavor.marketplace, Brightness.light);
+  static final ThemeData _darkTheme = AppTheme.build(AppFlavor.marketplace, Brightness.dark);
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -64,8 +67,8 @@ class VeloraMarketplaceApp extends StatelessWidget {
         textDirection: TextDirection.ltr,
         child: child ?? const SizedBox.shrink(),
       ),
-      theme: AppTheme.build(AppFlavor.marketplace, Brightness.light),
-      darkTheme: AppTheme.build(AppFlavor.marketplace, Brightness.dark),
+      theme: _lightTheme,
+      darkTheme: _darkTheme,
       themeMode: ThemeMode.system,
       home: BlocBuilder<AuthCubit, AuthState>(
         builder: (context, state) {

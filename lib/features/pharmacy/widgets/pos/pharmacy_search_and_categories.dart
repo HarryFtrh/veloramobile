@@ -74,10 +74,7 @@ class PharmacySearchAndCategories extends StatelessWidget {
                         child: SizedBox(
                           width: 14,
                           height: 14,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            color: emeraldPrimary,
-                          ),
+                          child: VeloraOrbitLoader.inline(size: 14, color: emeraldPrimary),
                         ),
                       ),
                     if (searchQuery.isNotEmpty)

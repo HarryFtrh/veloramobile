@@ -572,40 +572,40 @@ class MenuRegistry {
     final catLower = category.toLowerCase();
     if (catLower.contains('operasional') || catLower.contains('pos') || catLower.contains('meja') || catLower.contains('dapur')) {
       iconColor = const Color(0xFF059669);
-      iconBg = const Color(0xFFD1FAE5);
+      iconBg = const Color(0xFF059669).withValues(alpha: 0.14);
       badge = 'Operasional';
-      badgeColor = const Color(0xFFD1FAE5);
-      badgeTextColor = const Color(0xFF047857);
+      badgeColor = const Color(0xFF059669).withValues(alpha: 0.14);
+      badgeTextColor = const Color(0xFF059669);
     } else if (catLower.contains('pelanggan') || catLower.contains('crm')) {
       iconColor = const Color(0xFF2563EB);
-      iconBg = const Color(0xFFDBEAFE);
+      iconBg = const Color(0xFF2563EB).withValues(alpha: 0.14);
       badge = 'CRM';
-      badgeColor = const Color(0xFFDBEAFE);
-      badgeTextColor = const Color(0xFF1D4ED8);
+      badgeColor = const Color(0xFF2563EB).withValues(alpha: 0.14);
+      badgeTextColor = const Color(0xFF2563EB);
     } else if (catLower.contains('perangkat') || catLower.contains('printer') || catLower.contains('hardware')) {
-      iconColor = const Color(0xFF4338CA);
-      iconBg = const Color(0xFFE0E7FF);
+      iconColor = const Color(0xFF6366F1);
+      iconBg = const Color(0xFF6366F1).withValues(alpha: 0.14);
       badge = 'Hardware';
-      badgeColor = const Color(0xFFE0E7FF);
-      badgeTextColor = const Color(0xFF3730A3);
+      badgeColor = const Color(0xFF6366F1).withValues(alpha: 0.14);
+      badgeTextColor = const Color(0xFF6366F1);
     } else if (catLower.contains('bisnis') || catLower.contains('lisensi') || catLower.contains('paket')) {
-      iconColor = const Color(0xFF7C3AED);
-      iconBg = const Color(0xFFEDE9FE);
+      iconColor = const Color(0xFF8B5CF6);
+      iconBg = const Color(0xFF8B5CF6).withValues(alpha: 0.14);
       badge = 'Lisensi';
-      badgeColor = const Color(0xFFEDE9FE);
-      badgeTextColor = const Color(0xFF6D28D9);
+      badgeColor = const Color(0xFF8B5CF6).withValues(alpha: 0.14);
+      badgeTextColor = const Color(0xFF8B5CF6);
     } else if (catLower.contains('pengaturan') || catLower.contains('akun') || catLower.contains('keamanan')) {
-      iconColor = const Color(0xFF334155);
-      iconBg = const Color(0xFFF1F5F9);
+      iconColor = const Color(0xFF0EA5E9);
+      iconBg = const Color(0xFF0EA5E9).withValues(alpha: 0.14);
       badge = 'Akun';
-      badgeColor = const Color(0xFFF1F5F9);
-      badgeTextColor = const Color(0xFF475569);
+      badgeColor = const Color(0xFF0EA5E9).withValues(alpha: 0.14);
+      badgeTextColor = const Color(0xFF0EA5E9);
     } else {
       iconColor = const Color(0xFF0284C7);
       iconBg = const Color(0xFF0284C7).withValues(alpha: 0.14);
       badge = 'Sistem';
       badgeColor = const Color(0xFF0284C7).withValues(alpha: 0.14);
-      badgeTextColor = const Color(0xFF0369A1);
+      badgeTextColor = const Color(0xFF0284C7);
     }
 
     return MoreEntry(

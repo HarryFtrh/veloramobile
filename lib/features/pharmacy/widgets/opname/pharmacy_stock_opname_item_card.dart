@@ -82,7 +82,7 @@ class PharmacyStockOpnameItemCard extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                 decoration: BoxDecoration(
-                  color: isDiff ? const Color(0xFFFFDAD6) : const Color(0xFF059669).withValues(alpha: 0.14),
+                  color: isDiff ? const Color(0xFFDC2626).withValues(alpha: 0.14) : const Color(0xFF059669).withValues(alpha: 0.14),
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: Text(

@@ -26,7 +26,7 @@ class PharmacyStockAlertCard extends StatelessWidget {
         ? const Color(0xFFBA1A1A)
         : (isWarning ? const Color(0xFFEA580C) : const Color(0xFF059669));
     final badgeBg = isCritical
-        ? const Color(0xFFFFDAD6)
+        ? const Color(0xFFDC2626).withValues(alpha: 0.14)
         : (isWarning ? const Color(0xFFD97706).withValues(alpha: 0.14) : const Color(0xFF059669).withValues(alpha: 0.14));
 
     return Container(
@@ -105,7 +105,7 @@ class PharmacyStockAlertCard extends StatelessWidget {
 
           Text(
             'Batch: ${item.batchNumber}  •  ED: ${item.expiryDate}',
-            style: const TextStyle(fontFamily: 'JetBrains Mono', fontSize: 11, color: Color(0xFF6D7A72)),
+            style: TextStyle(fontFamily: 'JetBrains Mono', fontSize: 11, color: context.palette.textSecondary),
           ),
           const SizedBox(height: 6),
 

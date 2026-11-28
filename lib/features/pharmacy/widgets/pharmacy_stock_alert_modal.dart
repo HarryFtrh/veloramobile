@@ -189,7 +189,7 @@ class _PharmacyStockAlertModalState extends State<PharmacyStockAlertModal> {
                         decoration: BoxDecoration(
                           color: const Color(0xFFD97706).withValues(alpha: 0.14),
                           borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: const Color(0xFFFED7AA), width: 0.8),
+                          border: Border.all(color: const Color(0xFFD97706).withValues(alpha: 0.32), width: 0.8),
                         ),
                         child: const Icon(Icons.warning_amber_rounded, color: Color(0xFFEA580C), size: 24),
                       ),
@@ -210,7 +210,7 @@ class _PharmacyStockAlertModalState extends State<PharmacyStockAlertModal> {
                             ),
                             Text(
                               'First-Expired First-Out Control System',
-                              style: TextStyle(fontSize: 12, color: Color(0xFF6D7A72)),
+                              style: TextStyle(fontSize: 12, color: context.palette.textSecondary),
                               overflow: TextOverflow.ellipsis,
                             ),
                           ],
@@ -220,7 +220,7 @@ class _PharmacyStockAlertModalState extends State<PharmacyStockAlertModal> {
                   ),
                 ),
                 IconButton(
-                  icon: const Icon(Icons.close_rounded, color: Color(0xFF6D7A72)),
+                  icon: Icon(Icons.close_rounded, color: context.palette.textSecondary),
                   onPressed: () => Navigator.of(context).pop(),
                 ),
               ],
@@ -236,7 +236,7 @@ class _PharmacyStockAlertModalState extends State<PharmacyStockAlertModal> {
               decoration: BoxDecoration(
                 color: const Color(0xFFD97706).withValues(alpha: 0.14),
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: const Color(0xFFFED7AA)),
+                border: Border.all(color: const Color(0xFFD97706).withValues(alpha: 0.32)),
               ),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -276,8 +276,8 @@ class _PharmacyStockAlertModalState extends State<PharmacyStockAlertModal> {
               onChanged: _onSearchChanged,
               decoration: InputDecoration(
                 hintText: 'Cari obat, no batch, atau zat aktif...',
-                hintStyle: const TextStyle(fontSize: 13, color: Color(0xFF6D7A72)),
-                prefixIcon: const Icon(Icons.search_rounded, color: Color(0xFF6D7A72), size: 20),
+                hintStyle: TextStyle(fontSize: 13, color: context.palette.textSecondary),
+                prefixIcon: Icon(Icons.search_rounded, color: context.palette.textSecondary, size: 20),
                 contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 11),
                 filled: true,
                 fillColor: context.palette.surface,
@@ -315,10 +315,10 @@ class _PharmacyStockAlertModalState extends State<PharmacyStockAlertModal> {
           // Stock List
           Expanded(
             child: filtered.isEmpty
-                ? const Center(
+                ? Center(
                     child: Text(
                       'Tidak ada obat yang cocok dengan filter.',
-                      style: TextStyle(color: Color(0xFF6D7A72)),
+                      style: TextStyle(color: context.palette.textSecondary),
                     ),
                   )
                 : ListView.separated(

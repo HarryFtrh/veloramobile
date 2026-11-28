@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../../../../core/design/tokens.dart';
 import '../../../../core/utils/audio_helper.dart';
 
 /// Modal dialog for Barcode / SKU scanning and lookup
@@ -80,9 +81,9 @@ class _PharmacyBarcodeDialogState extends State<PharmacyBarcodeDialog> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
+            Text(
               'Arahkan scanner barcode atau ketik kode barcode/SKU sediaan obat:',
-              style: TextStyle(fontSize: 12, color: Color(0xFF6D7A72)),
+              style: TextStyle(fontSize: 12, color: context.palette.textSecondary),
             ),
             const SizedBox(height: 14),
             TextField(
@@ -103,7 +104,7 @@ class _PharmacyBarcodeDialogState extends State<PharmacyBarcodeDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Batal', style: TextStyle(color: Color(0xFF6D7A72))),
+          child: Text('Batal', style: TextStyle(color: context.palette.textSecondary)),
         ),
         ElevatedButton(
           onPressed: _isScanning ? null : () => _handleScan(_barcodeCtrl.text),

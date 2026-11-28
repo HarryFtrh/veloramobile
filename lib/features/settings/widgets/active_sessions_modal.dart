@@ -151,7 +151,7 @@ class _ActiveSessionsModalState extends State<ActiveSessionsModal> {
                                       ? SizedBox(
                                           width: 16,
                                           height: 16,
-                                          child: CircularProgressIndicator(strokeWidth: 2, color: p.danger),
+                                          child: VeloraOrbitLoader.inline(size: 16, color: p.danger),
                                         )
                                       : Icon(Icons.logout_rounded, color: p.danger, size: 20),
                                   tooltip: 'Cabut sesi',

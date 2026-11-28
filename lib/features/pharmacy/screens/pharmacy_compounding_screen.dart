@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../../../core/widgets/offline_cached_image.dart';
 import '../../../core/design/tokens.dart';
 import '../../../core/utils/audio_helper.dart';
 import '../../shared_pos/services/receipt_printer_service.dart';
@@ -138,7 +139,7 @@ class _PharmacyCompoundingScreenState extends State<PharmacyCompoundingScreen> {
                       const SizedBox(height: 10),
                       Expanded(
                         child: filtered.isEmpty
-                            ? const Center(child: Text('Tidak ada obat ditemukan', style: TextStyle(color: Colors.grey)))
+                            ? Center(child: Text('Tidak ada obat ditemukan', style: TextStyle(color: context.palette.textSecondary)))
                             : ListView.separated(
                                 itemCount: filtered.length,
                                 separatorBuilder: (_, idx) => const Divider(height: 1),
@@ -149,15 +150,15 @@ class _PharmacyCompoundingScreenState extends State<PharmacyCompoundingScreen> {
                                     leading: p.imageUrl != null && p.imageUrl!.isNotEmpty
                                         ? ClipRRect(
                                             borderRadius: BorderRadius.circular(6),
-                                            child: Image.network(
-                                              p.imageUrl!,
+                                            child: SizedBox(
                                               width: 32,
                                               height: 32,
-                                              cacheWidth: 96,
-                                              cacheHeight: 96,
-                                              fit: BoxFit.cover,
-                                              gaplessPlayback: true,
-                                              errorBuilder: (_, _, _) => const Icon(Icons.medication_rounded, color: Color(0xFF059669)),
+                                              child: OfflineCachedImage(
+                                                imageUrl: p.imageUrl!,
+                                                cacheWidth: 96,
+                                                fit: BoxFit.cover,
+                                                fallback: const Icon(Icons.medication_rounded, color: Color(0xFF059669)),
+                                              ),
                                             ),
                                           )
                                         : const Icon(Icons.medication_rounded, color: Color(0xFF059669)),
@@ -202,7 +203,7 @@ class _PharmacyCompoundingScreenState extends State<PharmacyCompoundingScreen> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Tentukan kebutuhan per bungkus untuk $_packageCount bungkus racikan:', style: const TextStyle(fontSize: 12, color: Color(0xFF6D7A72))),
+              Text('Tentukan kebutuhan per bungkus untuk $_packageCount bungkus racikan:', style: TextStyle(fontSize: 12, color: ctx.palette.textSecondary)),
               const SizedBox(height: 12),
               TextField(
                 controller: doseCtrl,

@@ -14,10 +14,10 @@ Future<void> showRegisterTenantSheet(
   required void Function(AuthUser user) onRegistered,
   AuthPublicSettings? initialSettings,
 }) {
-  return showModalBottomSheet<void>(
-    context: context,
-    isScrollControlled: true,
-    backgroundColor: Colors.transparent,
+  return VeloraBottomSheet.show<void>(
+    context,
+    maxWidth: 540,
+    maxHeightFactor: 0.92,
     builder: (ctx) => _RegisterTenantSheetContent(
       onRegistered: onRegistered,
       initialSettings: initialSettings,
@@ -262,140 +262,57 @@ class _RegisterTenantSheetContentState
       _selectedBusinessType = availableTypes.first;
     }
 
-    return ConstrainedBox(
-      constraints: BoxConstraints(
-        maxWidth: 540,
-        maxHeight: MediaQuery.sizeOf(context).height * 0.92,
-      ),
-      child: Container(
-        decoration: BoxDecoration(
-          color: Theme.of(context).scaffoldBackgroundColor,
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-        ),
-        child: Padding(
-          padding: EdgeInsets.fromLTRB(
-            24,
-            18,
-            24,
-            MediaQuery.viewInsetsOf(context).bottom + 24,
+    return SingleChildScrollView(
+      physics: const BouncingScrollPhysics(),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              const Text(
+                'Daftar Bisnis Baru',
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
+              ),
+              IconButton(
+                icon: const Icon(Icons.close_rounded),
+                onPressed: _busy ? null : () => Navigator.pop(context),
+              ),
+            ],
           ),
-          child: SingleChildScrollView(
-            physics: const BouncingScrollPhysics(),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Center(
-                  child: Container(
-                    width: 40,
-                    height: 4,
-                    margin: const EdgeInsets.only(bottom: 14),
-                    decoration: BoxDecoration(
-                      color: palette.line,
-                      borderRadius: BorderRadius.circular(2),
-                    ),
-                  ),
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    const Text(
-                      'Daftar Bisnis Baru',
-                      style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
-                    ),
-                    IconButton(
-                      icon: const Icon(Icons.close_rounded),
-                      onPressed: _busy ? null : () => Navigator.pop(context),
-                    ),
-                  ],
-                ),
-                Text(
-                  'Buka akun toko, apotek, atau PBF baru Anda di ekosistem Velora',
-                  style: TextStyle(fontSize: 13, color: palette.textSecondary),
-                ),
-                const SizedBox(height: 16),
+          Text(
+            'Buka akun toko, apotek, atau PBF baru Anda di ekosistem Velora',
+            style: TextStyle(fontSize: 13, color: palette.textSecondary),
+          ),
+          const SizedBox(height: 16),
 
-                if (_loadingSettings) ...[
-                  VeloraOrbitLoader.page(
-                    size: 64,
-                    label: 'Memuat konfigurasi pendaftaran...',
-                  ),
-                ] else if (!_settings.allowPublicRegistration) ...[
-                  Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.all(16),
-                    decoration: BoxDecoration(
-                      color: palette.warning.withValues(alpha: 0.12),
-                      borderRadius: BorderRadius.circular(16),
-                      border: Border.all(
-                        color: palette.warning.withValues(alpha: 0.35),
-                      ),
-                    ),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Icon(Icons.lock_outline_rounded,
-                            color: palette.warning, size: 22),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                'Pendaftaran Publik Ditutup',
-                                style: TextStyle(
-                                  fontWeight: FontWeight.w800,
-                                  fontSize: 14,
-                                  color: palette.textPrimary,
-                                ),
-                              ),
-                              const SizedBox(height: 4),
-                              Text(
-                                'Pendaftaran akun baru saat ini dinonaktifkan oleh administrator Velora. Silakan hubungi tim admin untuk aktivasi akun bisnis Anda.',
-                                style: TextStyle(
-                                  fontSize: 12.5,
-                                  color: palette.textSecondary,
-                                  height: 1.4,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 18),
-                  SizedBox(
-                    width: double.infinity,
-                    height: 48,
-                    child: OutlinedButton(
-                      onPressed: () => Navigator.pop(context),
-                      child: const Text('Tutup'),
-                    ),
-                  ),
-                ] else ...[
-                  if (_err != null) ...[
-                    Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.all(11),
-                      decoration: BoxDecoration(
-                        color: palette.danger.withValues(alpha: 0.1),
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(
-                          color: palette.danger.withValues(alpha: 0.3),
-                        ),
-                      ),
-                      child: Text(
-                        _err!,
-                        style: TextStyle(
-                          color: palette.danger,
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                  ],
+          if (_loadingSettings) ...[
+            VeloraOrbitLoader.page(
+              size: 64,
+              label: 'Memuat konfigurasi pendaftaran...',
+            ),
+          ] else if (!_settings.allowPublicRegistration) ...[
+            const VeloraAlertBanner.warning(
+              icon: Icons.lock_outline_rounded,
+              title: 'Pendaftaran Publik Ditutup',
+              message:
+                  'Pendaftaran akun baru saat ini dinonaktifkan oleh administrator Velora. Silakan hubungi tim admin untuk aktivasi akun bisnis Anda.',
+            ),
+            const SizedBox(height: 18),
+            SizedBox(
+              width: double.infinity,
+              height: 48,
+              child: OutlinedButton(
+                onPressed: () => Navigator.pop(context),
+                child: const Text('Tutup'),
+              ),
+            ),
+          ] else ...[
+            if (_err != null) ...[
+              VeloraAlertBanner.error(message: _err!),
+              const SizedBox(height: 12),
+            ],
 
                   Text(
                     'Jenis Bisnis',
@@ -608,9 +525,6 @@ class _RegisterTenantSheetContentState
                 ],
               ],
             ),
-          ),
-        ),
-      ),
-    );
+          );
   }
 }

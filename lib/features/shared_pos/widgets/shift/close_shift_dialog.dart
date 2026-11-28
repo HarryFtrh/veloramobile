@@ -314,7 +314,7 @@ Future<void> showCloseShiftModal(
                             size: 16,
                             color: difference == 0
                                 ? p.tertiary
-                                : (difference > 0 ? Colors.blue.shade700 : p.danger),
+                                : (difference > 0 ? const Color(0xFF0284C7) : p.danger),
                           ),
                           const SizedBox(width: 8),
                           Expanded(
@@ -329,7 +329,7 @@ Future<void> showCloseShiftModal(
                                 fontWeight: FontWeight.w800,
                                 color: difference == 0
                                     ? p.tertiary
-                                    : (difference > 0 ? Colors.blue.shade800 : p.danger),
+                                    : (difference > 0 ? p.info : p.danger),
                               ),
                             ),
                           ),
@@ -429,7 +429,7 @@ Future<void> showCloseShiftModal(
                                 ? const SizedBox(
                                     height: 18,
                                     width: 18,
-                                    child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                                    child: VeloraOrbitLoader.inline(size: 18, color: Colors.white),
                                   )
                                 : const Text('TUTUP & LIHAT LAPORAN', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 13)),
                           ),

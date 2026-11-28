@@ -143,7 +143,7 @@ class PharmacyCartHeader extends StatelessWidget {
                         decoration: BoxDecoration(
                           color: const Color(0xFFDC2626).withValues(alpha: 0.14),
                           borderRadius: BorderRadius.circular(6),
-                          border: Border.all(color: const Color(0xFFFEE2E8)),
+                          border: Border.all(color: const Color(0xFFE11D48).withValues(alpha: 0.25)),
                         ),
                         child: const Row(
                           mainAxisSize: MainAxisSize.min,

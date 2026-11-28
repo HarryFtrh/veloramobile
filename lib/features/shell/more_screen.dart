@@ -184,12 +184,18 @@ class _MoreScreenState extends State<MoreScreen> {
                 children: [
                   // 1. Editorial Floating Header (tanpa AppBar kaku bergaris)
                   if (!isTablet || canPop) ...[
-                    _buildEditorialHeader(
-                      context: context,
-                      p: p,
-                      isDark: isDark,
-                      canPop: canPop,
-                      brandPrimary: brandPrimary,
+                    VeloraPageHeader(
+                      title: 'Lainnya',
+                      subtitle: 'Operasional, perangkat & pengaturan',
+                      showBackButton: canPop,
+                      actions: [
+                        VeloraCircleButton(
+                          icon: Icons.refresh_rounded,
+                          tooltip: 'Sinkronkan Menu Server',
+                          isLoading: _isLoading,
+                          onTap: () => _fetchServerMenu(force: true),
+                        ),
+                      ],
                     ),
                     const SizedBox(height: 18),
                   ],
@@ -227,7 +233,7 @@ class _MoreScreenState extends State<MoreScreen> {
                   // 4. Full-Width Stadium Pill Logout CTA
                   if (widget.onLogout != null) ...[
                     const SizedBox(height: 8),
-                    _TactilePressScale(
+                    VeloraPressScale(
                       scaleOnPress: 0.97,
                       onTap: () => _confirmLogout(context),
                       child: Container(
@@ -277,106 +283,6 @@ class _MoreScreenState extends State<MoreScreen> {
               ),
             ),
           ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildEditorialHeader({
-    required BuildContext context,
-    required AppPalette p,
-    required bool isDark,
-    required bool canPop,
-    required Color brandPrimary,
-  }) {
-    return Row(
-      children: [
-        if (canPop) ...[
-          _buildCircleHeaderButton(
-            p: p,
-            isDark: isDark,
-            icon: Icons.chevron_left_rounded,
-            tooltip: 'Kembali',
-            onTap: () => Navigator.of(context).pop(),
-          ),
-          const SizedBox(width: 12),
-        ],
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Lainnya',
-                style: TextStyle(
-                  fontSize: 26,
-                  fontWeight: FontWeight.w800,
-                  color: p.textPrimary,
-                  letterSpacing: -0.7,
-                  height: 1.1,
-                ),
-              ),
-              const SizedBox(height: 2),
-              Text(
-                'Operasional, perangkat & pengaturan',
-                style: TextStyle(
-                  fontSize: 12.5,
-                  fontWeight: FontWeight.w500,
-                  color: p.textSecondary,
-                ),
-              ),
-            ],
-          ),
-        ),
-        _buildCircleHeaderButton(
-          p: p,
-          isDark: isDark,
-          tooltip: 'Sinkronkan Menu Server',
-          onTap: () {
-            AudioHelper.tapFeedback();
-            _fetchServerMenu(force: true);
-          },
-          child: _isLoading
-              ? VeloraOrbitLoader.inline(size: 18, color: brandPrimary)
-              : Icon(Icons.refresh_rounded, size: 19, color: p.textPrimary),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildCircleHeaderButton({
-    required AppPalette p,
-    required bool isDark,
-    IconData? icon,
-    Widget? child,
-    required String tooltip,
-    required VoidCallback onTap,
-  }) {
-    return Tooltip(
-      message: tooltip,
-      child: _TactilePressScale(
-        scaleOnPress: 0.90,
-        onTap: onTap,
-        child: Container(
-          width: 42,
-          height: 42,
-          decoration: BoxDecoration(
-            color: p.surface,
-            shape: BoxShape.circle,
-            border: Border.all(
-              color: isDark
-                  ? Colors.white.withValues(alpha: 0.08)
-                  : p.line.withValues(alpha: 0.55),
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: isDark ? 0.28 : 0.05),
-                blurRadius: 12,
-                offset: const Offset(0, 3),
-              ),
-            ],
-          ),
-          alignment: Alignment.center,
-          child: child ?? Icon(icon, size: 22, color: p.textPrimary),
         ),
       ),
     );
@@ -464,35 +370,7 @@ class _MoreScreenState extends State<MoreScreen> {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-                    decoration: BoxDecoration(
-                      color: p.success.withValues(alpha: isDark ? 0.20 : 0.12),
-                      borderRadius: BorderRadius.circular(999),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Container(
-                          width: 6,
-                          height: 6,
-                          decoration: BoxDecoration(
-                            color: p.success,
-                            shape: BoxShape.circle,
-                          ),
-                        ),
-                        const SizedBox(width: 5),
-                        Text(
-                          'Online',
-                          style: TextStyle(
-                            fontSize: 10.5,
-                            fontWeight: FontWeight.w700,
-                            color: p.success,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+                  const VeloraStatusPill(label: 'Online'),
                   const SizedBox(height: 5),
                   Text(
                     roleName.toUpperCase(),
@@ -632,12 +510,10 @@ class _MoreScreenState extends State<MoreScreen> {
     required Color color,
     required VoidCallback onTap,
   }) {
-    return _TactilePressScale(
+    return VeloraPressScale(
       scaleOnPress: 0.93,
-      onTap: () {
-        AudioHelper.tapFeedback();
-        onTap();
-      },
+      haptic: true,
+      onTap: onTap,
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 6),
         decoration: _softCardDecoration(p: p, isDark: isDark, radius: 20),
@@ -981,43 +857,6 @@ class _MoreScreenState extends State<MoreScreen> {
           offset: const Offset(0, 6),
         ),
       ],
-    );
-  }
-}
-
-/// Lightweight tactile press-scale wrapper for bento tiles and circular buttons.
-class _TactilePressScale extends StatefulWidget {
-  const _TactilePressScale({
-    required this.child,
-    required this.onTap,
-    this.scaleOnPress = 0.95,
-  });
-
-  final Widget child;
-  final VoidCallback onTap;
-  final double scaleOnPress;
-
-  @override
-  State<_TactilePressScale> createState() => _TactilePressScaleState();
-}
-
-class _TactilePressScaleState extends State<_TactilePressScale> {
-  bool _pressed = false;
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTapDown: (_) => setState(() => _pressed = true),
-      onTapUp: (_) => setState(() => _pressed = false),
-      onTapCancel: () => setState(() => _pressed = false),
-      onTap: widget.onTap,
-      child: AnimatedScale(
-        scale: _pressed ? widget.scaleOnPress : 1.0,
-        duration: const Duration(milliseconds: 110),
-        curve: Curves.easeOutCubic,
-        child: widget.child,
-      ),
     );
   }
 }
