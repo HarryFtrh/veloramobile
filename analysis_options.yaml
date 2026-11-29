@@ -10,6 +10,13 @@
 include: package:flutter_lints/flutter.yaml
 
 analyzer:
+  errors:
+    dead_code: warning
+    unused_import: warning
+    unused_element: warning
+    unused_field: warning
+    unused_local_variable: warning
+    unnecessary_import: warning
   exclude:
     - build/**
     - android/**
