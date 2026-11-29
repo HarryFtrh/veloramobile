@@ -88,14 +88,14 @@ jobs:
           ls -la release-bundles/
 
       - name: Upload Testing APKs Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: velora-apks-testing
           path: release-apks/*.apk
           retention-days: 30
 
       - name: Upload Play Store AAB Bundles Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: velora-playstore-aab
           path: release-bundles/*.aab
