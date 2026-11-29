@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import '../../../core/utils/app_regex.dart';
 import '../../../core/utils/image_url_resolver.dart';
 import '../../../core/utils/safe_json.dart';
 import '../../fnb/models/modifiers.dart';

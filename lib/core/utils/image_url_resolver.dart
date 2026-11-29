@@ -1,4 +1,4 @@
-import 'safe_json.dart';
+import 'app_regex.dart';
 
 /// Shared URL normalizer & fallback resolver for Velora S3 (`storage.velora.co.id`)
 /// and backend `/storage/` image URLs.
