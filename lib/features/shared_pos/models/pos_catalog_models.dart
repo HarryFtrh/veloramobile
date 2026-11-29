@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/utils/app_regex.dart';
+import '../../../core/utils/image_url_resolver.dart';
 import '../../../core/utils/safe_json.dart';
 import '../../fnb/models/modifiers.dart';
 
@@ -269,71 +270,11 @@ class PosProduct {
   }
 
   /// Menormalisasi dan memvalidasi URL gambar produk dari backend/S3.
-  /// - Mengabaikan URL placeholder seperti `ui-avatars.com` agar komponen UI menampilkan ikon hanya jika gambar benar-benar tidak ada.
-  static String? resolveImageUrl(String? raw) {
-    if (raw == null) return null;
-    var trimmed = raw.trim();
-    if (trimmed.isEmpty ||
-        trimmed == '-' ||
-        trimmed.toLowerCase() == 'null' ||
-        trimmed.toLowerCase() == 'undefined' ||
-        trimmed.startsWith('/tmp/')) {
-      return null;
-    }
-
-    final lower = trimmed.toLowerCase();
-    if (lower.contains('ui-avatars.com') ||
-        lower.contains('ui-avatars') ||
-        lower.contains('placeholder') ||
-        lower.contains('dummyimage') ||
-        lower.contains('dicebear') ||
-        lower.contains('default-avatar') ||
-        lower.contains('no-image') ||
-        lower.contains('no_image') ||
-        lower.contains('default_drug')) {
-      return null;
-    }
-
-    trimmed = trimmed.replaceAll('storage.veloratest.web.id', 'storage.velora.co.id');
-
-    if (trimmed.startsWith('//')) {
-      trimmed = 'https:$trimmed';
-    }
-
-    if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
-      // Jika Storage::url() di backend menghasilkan https://velora.co.id/storage/<key>
-      // padahal file disimpan di disk S3 (https://storage.velora.co.id/<key>), arahkan ke storage.velora.co.id
-      final storageMatch = _veloraStorageRegex.firstMatch(trimmed);
-      if (storageMatch != null && storageMatch.group(1) != null) {
-        return 'https://storage.velora.co.id/${storageMatch.group(1)!}';
-      }
-      return trimmed;
-    }
-
-    // Path relatif dari DB (misal: "pharmacy/products/xxx.webp", "products/xxx.jpg", atau "/storage/pharmacy/products/xxx.webp")
-    var cleanKey = trimmed.stripLeadingSlashes();
-    if (cleanKey.startsWith('storage/')) {
-      cleanKey = cleanKey.substring('storage/'.length);
-    }
-    return 'https://storage.velora.co.id/$cleanKey';
-  }
-
-  static final RegExp _veloraStorageRegex = RegExp(
-    r'^https?://(?:www\.)?velora\.co\.id/storage/(.+)$',
-  );
-  static final RegExp _s3StorageRegex = RegExp(
-    r'^https?://storage\.velora\.co\.id/(.+)$',
-  );
+  static String? resolveImageUrl(String? raw) => VeloraImageUrlResolver.resolve(raw);
 
   /// URL cadangan ke `/storage/` lokal apabila file tidak ditemukan di S3 `storage.velora.co.id`
-  static String? resolveImageFallbackUrl(String? primaryUrl) {
-    if (primaryUrl == null || primaryUrl.isEmpty) return null;
-    final s3Match = _s3StorageRegex.firstMatch(primaryUrl);
-    if (s3Match != null && s3Match.group(1) != null) {
-      return 'https://velora.co.id/storage/${s3Match.group(1)!}';
-    }
-    return null;
-  }
+  static String? resolveImageFallbackUrl(String? primaryUrl) =>
+      VeloraImageUrlResolver.resolveFallback(primaryUrl);
 }
 
 class PosCatalogData {

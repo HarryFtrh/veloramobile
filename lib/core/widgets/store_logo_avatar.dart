@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'offline_cached_image.dart';
 import '../config/business_vertical.dart';
 import '../storage/session_storage.dart';
-import '../../features/shared_pos/models/pos_catalog_models.dart';
+import '../utils/image_url_resolver.dart';
 
 /// Reusable avatar widget that renders the store/tenant logo from API (URL or base64)
 /// with seamless fallback to business vertical icon when no logo is set.
@@ -58,7 +58,7 @@ class StoreLogoAvatar extends StatelessWidget {
       }
 
       // 2. Remote / Storage URL logo
-      final resolvedUrl = PosProduct.resolveImageUrl(trimmed) ??
+      final resolvedUrl = VeloraImageUrlResolver.resolve(trimmed) ??
           (trimmed.startsWith('http') ? trimmed : 'https://velora.co.id$trimmed');
 
       return ClipRRect(
@@ -75,7 +75,7 @@ class StoreLogoAvatar extends StatelessWidget {
               cacheWidth: (size * 2).toInt(),
               fit: BoxFit.contain,
               fallback: () {
-                final fallbackUrl = PosProduct.resolveImageFallbackUrl(resolvedUrl);
+                final fallbackUrl = VeloraImageUrlResolver.resolveFallback(resolvedUrl);
                 if (fallbackUrl != null) {
                   return OfflineCachedImage(
                     imageUrl: fallbackUrl,
